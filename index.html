@@ -4,53 +4,2547 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#5B0F18" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BingeVault" />
+  <meta name="theme-color" content="#5B0F18" />
   <title>BingeVault</title>
 
+  <!-- Data-URI Apple Touch Icon (Deep Black & Soft Cream Monogram on Burgundy Wine) -->
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%235B0F18'/%3E%3Crect x='14' y='14' width='152' height='152' rx='30' fill='%230B0B0B' fill-opacity='0.65' stroke='%230B0B0B' stroke-width='2.5'/%3E%3Ctext x='90' y='114' text-anchor='middle' font-family='Georgia,serif' font-size='84' fill='%23F8F1E7'%3EB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Editorial & Contemporary Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       color-scheme: dark;
+
+      /* BingeVault Swapped Palette: Burgundy Wine Canvas + Deep Black Surfaces + Soft Cream Ink */
+      --bg-canvas: #5B0F18;
+      --bg-elevated: #0B0B0B;
+      --bg-surface: #171414;
+      --accent-black: #0B0B0B;
+      --accent-burgundy: #5B0F18;
+      --accent-cream: #F8F1E7;
+      --text-primary: #F8F1E7;
+      --text-muted: rgba(248, 241, 231, 0.65);
+
+      /* Frosted Deep Black Glass & Hairlines */
+      --glass-surface: rgba(11, 11, 11, 0.82);
+      --glass-surface-heavy: rgba(11, 11, 11, 0.94);
+      --glass-border: rgba(248, 241, 231, 0.14);
+      --glass-specular: rgba(248, 241, 231, 0.07);
+
+      /* iPhone 15 Safe Area & Layout Constants */
+      --safe-top: env(safe-area-inset-top, 47px);
+      --safe-bottom: env(safe-area-inset-bottom, 34px);
+      --nav-height: 64px;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+
+      /* Motion Curves */
+      --ease-ios: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
     }
 
-    html, body {
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html {
       margin: 0;
       padding: 0;
       width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: linear-gradient(180deg, #5B0F18 0%, #5B0F18 50%, #0B0B0B 50%, #0B0B0B 100%);
+      min-height: 100%;
+      background-color: var(--bg-canvas);
+      color-scheme: dark;
     }
 
-    .frame-shell {
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", sans-serif;
+      overscroll-behavior-y: none;
+    }
+
+    /* Warm Burgundy Screening-Room Lighting */
+    .ambient-stage {
       position: fixed;
-      top: env(safe-area-inset-top);
-      right: 0;
-      bottom: env(safe-area-inset-bottom);
-      left: 0;
-      background: #5B0F18;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 85% 44% at 88% -4%, rgba(11, 11, 11, 0.42) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 40% at 10% 30%, rgba(248, 241, 231, 0.05) 0%, transparent 60%),
+        linear-gradient(180deg, #5B0F18 0%, #4B0B13 55%, #34070D 100%);
     }
 
-    iframe {
+    /* Top Safe-Area Scrim to Keep Status Bar Area Burgundy */
+    .top-safe-scrim {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--safe-top) + 10px);
+      z-index: 80;
+      pointer-events: none;
+      background: linear-gradient(180deg, #5B0F18 0%, rgba(91, 15, 24, 0.85) 60%, rgba(91, 15, 24, 0) 100%);
+    }
+
+    /* Main Viewport Container (Optimized for iPhone 15 393px, gracefully centered on larger screens) */
+    .app-viewport {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding-top: calc(var(--safe-top) + 8px);
+      padding-bottom: calc(var(--nav-height) + var(--safe-bottom) + 28px);
+      position: relative;
+    }
+
+    /* Top Editorial Header */
+    .editorial-header {
+      padding: 6px 20px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .greeting-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(248, 241, 231, 0.74);
+    }
+
+    .wordmark {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 36px;
+      line-height: 1;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .wordmark em {
+      font-style: italic;
+      color: var(--accent-cream);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-circle-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 var(--glass-specular);
+      transition: transform 0.18s var(--ease-ios), border-color 0.2s, background 0.2s;
+    }
+
+    .icon-circle-btn:active {
+      transform: scale(0.92);
+      border-color: var(--accent-cream);
+      background: var(--accent-black);
+    }
+
+    /* View Transitions */
+    .screen {
+      display: none;
+      animation: screenReveal 0.28s var(--ease-ios);
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes screenReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headings */
+    .section-head {
+      padding: 0 20px 12px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .section-heading {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 25px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .section-caption {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Asymmetric Editorial Bento Grid (Home Stats) */
+    .bento-stats {
+      padding: 0 20px 24px;
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 10px;
+    }
+
+    .bento-card {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      box-shadow: inset 0 1px 0 var(--glass-specular), 0 10px 26px rgba(11, 11, 11, 0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bento-card.featured {
+      grid-row: span 2;
+      background: linear-gradient(155deg, #0B0B0B 0%, #151313 100%);
+      border-color: rgba(248, 241, 231, 0.24);
+      padding: 16px;
+    }
+
+    .bento-eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .bento-card.featured .bento-eyebrow {
+      color: rgba(248, 241, 231, 0.78);
+    }
+
+    .bento-hero-num {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 52px;
+      line-height: 0.95;
+      color: var(--accent-cream);
+      margin: 12px 0 8px;
+    }
+
+    .bento-sub-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(248, 241, 231, 0.14);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .mini-stat span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .bento-compact-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+
+    .bento-num {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 30px;
+      line-height: 1;
+      color: var(--text-primary);
+    }
+
+    /* Secondary 3-Column Strip for Watchlist & Averages */
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 0 20px 26px;
+    }
+
+    .metric-pill-card {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+    }
+
+    .metric-pill-card strong {
+      display: block;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 24px;
+      font-weight: 400;
+      color: var(--accent-cream);
+      line-height: 1.1;
+    }
+
+    .metric-pill-card span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* Continue Watching Horizontal Editorial Rail */
+    .cw-rail {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 0 20px 26px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .cw-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cw-card {
+      flex: 0 0 286px;
+      scroll-snap-align: start;
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: inset 0 1px 0 var(--glass-specular), 0 10px 26px rgba(11, 11, 11, 0.35);
+      transition: transform 0.18s var(--ease-ios);
+    }
+
+    .cw-card:active {
+      transform: scale(0.98);
+    }
+
+    .cw-poster {
+      width: 68px;
+      height: 102px;
+      border-radius: 9px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+      border: 1px solid rgba(248, 241, 231, 0.12);
+      cursor: pointer;
+    }
+
+    .cw-content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 102px;
+    }
+
+    .cw-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    .cw-ep-label {
+      font-size: 12px;
+      color: var(--accent-cream);
+      opacity: 0.82;
+      font-weight: 500;
+    }
+
+    .cw-progress-bar {
+      height: 3px;
+      width: 100%;
+      background: rgba(248, 241, 231, 0.14);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 7px 0;
+    }
+
+    .cw-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #8A1B28, var(--accent-cream));
+      border-radius: 99px;
+    }
+
+    .cw-quick-btn {
+      align-self: flex-start;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(248, 241, 231, 0.22);
+      background: var(--bg-surface);
+      color: var(--accent-cream);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .cw-quick-btn:active {
+      background: var(--accent-cream);
+      color: var(--bg-elevated);
+    }
+
+    /* Two-Column Cinematic Poster Grid (2:3 Ratio) */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 14px;
+      padding: 0 20px 24px;
+    }
+
+    .poster-item {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-ios);
+    }
+
+    .poster-item:active {
+      transform: scale(0.97);
+    }
+
+    .poster-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--accent-black);
+      border: 1px solid rgba(248, 241, 231, 0.14);
+      box-shadow: 0 12px 28px rgba(11, 11, 11, 0.48);
+    }
+
+    .poster-box img {
       width: 100%;
       height: 100%;
-      border: none;
+      object-fit: cover;
       display: block;
-      background: #5B0F18;
+    }
+
+    /* Graceful Typographic Poster Fallback */
+    .poster-fallback {
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(155deg, #1A1616 0%, #0B0B0B 100%);
+    }
+
+    .poster-fallback span {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(248, 241, 231, 0.65);
+    }
+
+    .poster-fallback strong {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 22px;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--text-primary);
+    }
+
+    .poster-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 11, 11, 0.88) 0%, transparent 38%);
+      pointer-events: none;
+    }
+
+    .badge-imdb {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(11, 11, 11, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(248, 241, 231, 0.22);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent-cream);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-personal {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 7px;
+      border-radius: 8px;
+      background: var(--accent-black);
+      border: 1px solid rgba(248, 241, 231, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-cream);
+    }
+
+    .badge-status {
+      position: absolute;
+      bottom: 8px;
+      left: 8px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(11, 11, 11, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(248, 241, 231, 0.16);
+      color: var(--text-primary);
+    }
+
+    .badge-status[data-status="Watching"] {
+      background: var(--accent-black);
+      border-color: rgba(248, 241, 231, 0.45);
+      color: var(--accent-cream);
+    }
+
+    .badge-status[data-status="Completed"] {
+      border-color: rgba(248, 241, 231, 0.35);
+      color: var(--accent-cream);
+    }
+
+    .badge-status[data-status="Dropped"] {
+      color: var(--text-muted);
+    }
+
+    .poster-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 8px 0 2px;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .poster-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Personal Highlights Editorial Cards */
+    .highlights-stack {
+      padding: 0 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .highlight-row {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .highlight-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .highlight-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .highlight-score {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 24px;
+      color: var(--accent-cream);
+      flex-shrink: 0;
+    }
+
+    /* Search & Filter Controls (>=16px input font prevents iOS Safari auto-zoom) */
+    .search-container {
+      padding: 0 20px 14px;
+    }
+
+    .search-field-wrap {
+      display: flex;
+      align-items: center;
+      height: 48px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 0 14px;
+      gap: 10px;
+      transition: border-color 0.2s;
+    }
+
+    .search-field-wrap:focus-within {
+      border-color: var(--accent-cream);
+    }
+
+    .search-field {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .search-field::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-submit-btn {
+      min-width: 44px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: none;
+      background: var(--accent-cream);
+      color: var(--accent-black);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Horizontal Filter & Sort Chips */
+    .chip-scroller {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 20px 14px;
+      scrollbar-width: none;
+    }
+
+    .chip-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.18s var(--ease-ios);
+    }
+
+    .filter-chip.active {
+      background: var(--accent-cream);
+      color: var(--accent-black);
+      border-color: var(--accent-cream);
+      font-weight: 600;
+    }
+
+    .sort-bar {
+      padding: 0 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sort-select {
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    /* Discover Search Result Cards */
+    .discover-list {
+      padding: 0 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .discover-card {
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .discover-poster {
+      width: 78px;
+      height: 117px;
+      border-radius: 9px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--bg-surface);
+    }
+
+    .discover-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .discover-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 4px;
+      color: var(--text-primary);
+    }
+
+    .discover-meta {
+      font-size: 12px;
+      color: var(--accent-cream);
+      opacity: 0.85;
+      margin-bottom: 6px;
+    }
+
+    .discover-genre {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .add-vault-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--accent-cream);
+      color: var(--accent-black);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .add-vault-btn.in-library {
+      background: rgba(248, 241, 231, 0.08);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+    }
+
+    /* Watchlist Card Actions */
+    .wl-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .wl-start-btn {
+      flex: 1;
+      min-height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--glass-border);
+      background: var(--accent-black);
+      color: var(--accent-cream);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .wl-remove-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Profile Screen */
+    .profile-block {
+      margin: 0 20px 16px;
+      padding: 18px;
+      background: var(--glass-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+    }
+
+    .profile-block .metric-pill-card {
+      background: var(--bg-surface);
+    }
+
+    .genre-bar-row {
+      margin-bottom: 12px;
+    }
+
+    .genre-bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 5px;
+      color: var(--text-primary);
+    }
+
+    .genre-bar-track {
+      height: 5px;
+      background: rgba(248, 241, 231, 0.1);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .genre-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #8A1B28, var(--accent-cream));
+      border-radius: 99px;
+    }
+
+    /* Fixed Bottom Navigation Bar (5 Destinations) */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 90;
+      background: var(--glass-surface-heavy);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border-top: 1px solid var(--glass-border);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .bottom-dock-inner {
+      max-width: 440px;
+      margin: 0 auto;
+      height: var(--nav-height);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      align-items: center;
+      padding: 0 4px;
+    }
+
+    .dock-btn {
+      min-width: 44px;
+      min-height: 48px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.2s var(--ease-ios);
+    }
+
+    .dock-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 1.8;
+      transition: transform 0.24s var(--ease-spring);
+    }
+
+    .dock-btn span {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    .dock-btn.active {
+      color: var(--accent-cream);
+    }
+
+    .dock-btn.active svg {
+      transform: translateY(-2px);
+    }
+
+    .dock-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 2px;
+      width: 18px;
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--accent-cream);
+    }
+
+    /* Full-Screen Cinematic Title Detail Sheet */
+    .detail-sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: var(--bg-canvas);
+      transform: translateY(100%);
+      transition: transform 0.34s var(--ease-ios);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    .detail-sheet.open {
+      transform: translateY(0);
+    }
+
+    .detail-inner {
+      max-width: 440px;
+      margin: 0 auto;
+      padding-bottom: calc(var(--safe-bottom) + 92px);
+    }
+
+    .detail-backdrop-wrap {
+      position: relative;
+      height: 340px;
+      width: 100%;
+      background: var(--accent-black);
+      overflow: hidden;
+    }
+
+    .detail-backdrop-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      filter: brightness(0.78);
+    }
+
+    .detail-backdrop-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(11, 11, 11, 0.42) 0%,
+        rgba(91, 15, 24, 0.14) 42%,
+        #5B0F18 100%
+      );
+    }
+
+    .sheet-close-btn {
+      position: fixed;
+      top: calc(var(--safe-top) + 8px);
+      right: 18px;
+      z-index: 135;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(11, 11, 11, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .detail-content {
+      padding: 0 20px;
+      margin-top: -64px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .detail-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .meta-tag {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(11, 11, 11, 0.86);
+      border: 1px solid var(--glass-border);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .meta-tag.imdb {
+      background: var(--accent-black);
+      border-color: rgba(248, 241, 231, 0.34);
+      color: var(--accent-cream);
+      font-weight: 600;
+    }
+
+    .detail-headline {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 38px;
+      font-weight: 400;
+      line-height: 1.05;
+      margin: 0 0 8px;
+      color: var(--text-primary);
+    }
+
+    .detail-genre-line {
+      font-size: 13px;
+      color: rgba(248, 241, 231, 0.82);
+      margin-bottom: 14px;
+    }
+
+    .detail-plot {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(248, 241, 231, 0.78);
+      margin: 0 0 22px;
+    }
+
+    .editor-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .editor-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(248, 241, 231, 0.72);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* 5 Watch Status Pills */
+    .status-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-choice {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .status-choice.active {
+      background: var(--accent-cream);
+      color: var(--accent-black);
+      border-color: var(--accent-cream);
+      font-weight: 600;
+    }
+
+    /* TV Progress Stepper Controls */
+    .progress-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stepper-unit {
+      background: var(--bg-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-size: 19px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-btn:active {
+      background: var(--accent-cream);
+      color: var(--accent-black);
+    }
+
+    .step-readout {
+      text-align: center;
+    }
+
+    .step-readout strong {
+      display: block;
+      font-size: 18px;
+      color: var(--text-primary);
+    }
+
+    .step-readout span {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .mark-complete-btn {
+      width: 100%;
+      min-height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(248, 241, 231, 0.22);
+      background: var(--bg-surface);
+      color: var(--accent-cream);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Personal Rating Slider */
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: var(--bg-surface);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--accent-cream);
+      border: 3px solid var(--accent-black);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+      cursor: pointer;
+    }
+
+    .score-display {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 30px;
+      color: var(--accent-cream);
+      min-width: 48px;
+      text-align: right;
+    }
+
+    /* Review Editor */
+    .review-textarea {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 16px;
+      line-height: 1.5;
+      outline: none;
+      resize: vertical;
+    }
+
+    .review-textarea:focus {
+      border-color: var(--accent-cream);
+    }
+
+    .review-footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .text-danger-btn {
+      min-height: 36px;
+      padding: 0 10px;
+      border: none;
+      background: transparent;
+      color: #E28B92;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* One-Thumb Sticky Bottom Action Bar */
+    .sheet-sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 130;
+      background: var(--glass-surface-heavy);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--glass-border);
+      padding: 10px 20px calc(var(--safe-bottom) + 10px);
+      transition: transform 0.2s ease;
+    }
+
+    .sheet-sticky-inner {
+      max-width: 440px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-save-main {
+      flex: 1;
+      height: 48px;
+      border: none;
+      border-radius: var(--radius-md);
+      background: var(--accent-cream);
+      color: var(--accent-black);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-delete-title {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(226, 139, 146, 0.35);
+      background: rgba(91, 15, 24, 0.32);
+      color: #E28B92;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Loading Spinner & Empty States */
+    .spinner-box {
+      padding: 44px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 26px;
+      height: 26px;
+      border: 2px solid rgba(248, 241, 231, 0.2);
+      border-top-color: var(--accent-cream);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .empty-panel {
+      margin: 0 20px 24px;
+      padding: 32px 20px;
+      text-align: center;
+      background: var(--glass-surface);
+      border: 1px dashed var(--glass-border);
+      border-radius: var(--radius-md);
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* Toast Feedback */
+    .toast-pill {
+      position: fixed;
+      top: calc(var(--safe-top) + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-130%);
+      z-index: 200;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-black);
+      border: 1px solid rgba(248, 241, 231, 0.32);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(11, 11, 11, 0.65);
+      transition: transform 0.28s var(--ease-ios);
+      white-space: nowrap;
+    }
+
+    .toast-pill.show {
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <div class="frame-shell">
-    <iframe
-      src="https://script.google.com/macros/s/AKfycby3DF5NPrixROhFPa3xm2geUTgAfjNO6_Mg-Ci7y4xN5If8gveh2S7qphVOQb61tX_y/exec"
-      title="BingeVault"
-      allow="fullscreen"
-    ></iframe>
+
+  <div class="ambient-stage"></div>
+  <div class="top-safe-scrim"></div>
+  <div id="toast" class="toast-pill" role="status">Synced with Google Sheets</div>
+
+  <div class="app-viewport">
+    <!-- Top Editorial Header -->
+    <header class="editorial-header">
+      <div class="header-meta">
+        <span class="greeting-eyebrow" id="greetingText">Evening Screening</span>
+        <h1 class="wordmark" id="pageWordmark">Binge<em>Vault</em></h1>
+      </div>
+      <div class="header-actions">
+        <button class="icon-circle-btn" onclick="jumpToSearch()" aria-label="Search OMDb">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="icon-circle-btn" onclick="navigateTo('profile')" aria-label="Profile">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 20c1.6-3.5 4.2-5 7-5s5.4 1.5 7 5"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==========================================
+         1. HOME — EDITORIAL DASHBOARD
+         ========================================== -->
+    <main id="screen-home" class="screen active">
+      <div id="homeLoader" class="spinner-box">
+        <div class="spinner"></div>
+        <span>Loading your archive from Google Sheets…</span>
+      </div>
+
+      <div id="homeContent" style="display:none;">
+        <!-- Asymmetric Bento Stats -->
+        <section class="bento-stats" aria-label="Vault Statistics">
+          <div class="bento-card featured">
+            <span class="bento-eyebrow">Total Tracked</span>
+            <div class="bento-hero-num" id="statTotal">0</div>
+            <div class="bento-sub-split">
+              <div class="mini-stat">
+                <strong id="statAvgPersonal">—</strong>
+                <span>My Avg</span>
+              </div>
+              <div class="mini-stat">
+                <strong id="statAvgImdb">—</strong>
+                <span>IMDb Avg</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <span class="bento-eyebrow">Watching</span>
+            <div class="bento-compact-row">
+              <span class="bento-num" id="statWatching">0</span>
+              <span class="section-caption">Active</span>
+            </div>
+          </div>
+
+          <div class="bento-card">
+            <span class="bento-eyebrow">Completed</span>
+            <div class="bento-compact-row">
+              <span class="bento-num" id="statCompleted">0</span>
+              <span class="section-caption">Finished</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Watchlist Count Strip -->
+        <section class="metrics-strip">
+          <div class="metric-pill-card" onclick="navigateTo('watchlist')" style="cursor:pointer;">
+            <strong id="statWatchlist">0</strong>
+            <span>Watchlist</span>
+          </div>
+          <div class="metric-pill-card">
+            <strong id="statMoviesCount">0</strong>
+            <span>Films</span>
+          </div>
+          <div class="metric-pill-card">
+            <strong id="statShowsCount">0</strong>
+            <span>Series</span>
+          </div>
+        </section>
+
+        <!-- Continue Watching -->
+        <div class="section-head">
+          <h2 class="section-heading">Continue Watching</h2>
+          <span class="section-caption" id="cwCountLabel">0 titles</span>
+        </div>
+        <div id="continueWatchingRail" class="cw-rail"></div>
+
+        <!-- Recently Added -->
+        <div class="section-head">
+          <h2 class="section-heading">Recently Added</h2>
+          <span class="section-caption" onclick="navigateTo('library')" style="color:var(--accent-cream); cursor:pointer;">See All</span>
+        </div>
+        <div id="recentAddedGrid" class="poster-grid"></div>
+
+        <!-- Personal Highlights -->
+        <div class="section-head">
+          <h2 class="section-heading">Personal Highlights</h2>
+          <span class="section-caption">Archive Curation</span>
+        </div>
+        <div id="highlightsList" class="highlights-stack"></div>
+      </div>
+    </main>
+
+    <!-- ==========================================
+         2. DISCOVER — OMDB SEARCH ENGINE
+         ========================================== -->
+    <section id="screen-discover" class="screen">
+      <div class="search-container">
+        <form class="search-field-wrap" onsubmit="executeOmdbSearch(event)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(248, 241, 231, 0.65)" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="omdbQueryInput" class="search-field" type="search" placeholder="Search movies or TV series…" autocomplete="off" />
+          <button type="submit" class="search-submit-btn">Search</button>
+        </form>
+      </div>
+
+      <div class="chip-scroller">
+        <button type="button" class="filter-chip active" data-omdb-type="" onclick="setOmdbType('', this)">All Formats</button>
+        <button type="button" class="filter-chip" data-omdb-type="movie" onclick="setOmdbType('movie', this)">Movies</button>
+        <button type="button" class="filter-chip" data-omdb-type="series" onclick="setOmdbType('series', this)">TV Shows</button>
+      </div>
+
+      <div id="discoverResults" class="discover-list">
+        <div class="empty-panel" style="margin: 12px 0;">
+          Search the OMDb catalog by title to view IMDb ratings, release years, and add films or series directly to your Google Sheet.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. MY LIBRARY — 2-COLUMN CINEMATIC GRID
+         ========================================== -->
+    <section id="screen-library" class="screen">
+      <div class="chip-scroller" id="libraryFilterBar">
+        <button class="filter-chip active" data-filter="All" onclick="setLibraryFilter('All', this)">All</button>
+        <button class="filter-chip" data-filter="movie" onclick="setLibraryFilter('movie', this)">Movies</button>
+        <button class="filter-chip" data-filter="series" onclick="setLibraryFilter('series', this)">TV Shows</button>
+        <button class="filter-chip" data-filter="Watching" onclick="setLibraryFilter('Watching', this)">Watching</button>
+        <button class="filter-chip" data-filter="Completed" onclick="setLibraryFilter('Completed', this)">Completed</button>
+        <button class="filter-chip" data-filter="Watchlist" onclick="setLibraryFilter('Watchlist', this)">Watchlist</button>
+        <button class="filter-chip" data-filter="On Hold" onclick="setLibraryFilter('On Hold', this)">On Hold</button>
+        <button class="filter-chip" data-filter="Dropped" onclick="setLibraryFilter('Dropped', this)">Dropped</button>
+      </div>
+
+      <div class="sort-bar">
+        <span class="section-caption" id="libraryCountLabel">0 titles</span>
+        <select id="librarySortSelect" class="sort-select" onchange="renderLibrary()" aria-label="Sort library">
+          <option value="recent">Sort: Recently Added</option>
+          <option value="imdb">Sort: IMDb Rating</option>
+          <option value="personal">Sort: Personal Rating</option>
+          <option value="year">Sort: Release Year</option>
+          <option value="alpha">Sort: A – Z</option>
+        </select>
+      </div>
+
+      <div id="libraryGrid" class="poster-grid"></div>
+    </section>
+
+    <!-- ==========================================
+         4. WATCHLIST — QUEUE MANAGEMENT
+         ========================================== -->
+    <section id="screen-watchlist" class="screen">
+      <div class="search-container">
+        <div class="search-field-wrap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(248, 241, 231, 0.65)" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="watchlistSearchInput" class="search-field" type="search" placeholder="Filter your watchlist…" oninput="renderWatchlist()" />
+        </div>
+      </div>
+
+      <div class="sort-bar">
+        <span class="section-caption" id="watchlistCountLabel">0 queued</span>
+        <select id="watchlistSortSelect" class="sort-select" onchange="renderWatchlist()" aria-label="Sort watchlist">
+          <option value="recent">Sort: Recently Added</option>
+          <option value="imdb">Sort: Highest IMDb</option>
+        </select>
+      </div>
+
+      <div id="watchlistGrid" class="poster-grid"></div>
+    </section>
+
+    <!-- ==========================================
+         5. PROFILE — PERSONAL ENTERTAINMENT STATS
+         ========================================== -->
+    <section id="screen-profile" class="screen">
+      <div class="profile-block">
+        <div class="greeting-eyebrow" style="margin-bottom:4px;">Archive Analytics</div>
+        <h2 class="section-heading" style="margin-bottom:14px;">Viewing Breakdown</h2>
+        <div class="metrics-strip" style="padding:0 0 10px;">
+          <div class="metric-pill-card">
+            <strong id="profMoviesWatched">0</strong>
+            <span>Movies Watched</span>
+          </div>
+          <div class="metric-pill-card">
+            <strong id="profShowsTracked">0</strong>
+            <span>Shows Tracked</span>
+          </div>
+          <div class="metric-pill-card">
+            <strong id="profCompleted">0</strong>
+            <span>Completed</span>
+          </div>
+        </div>
+        <div class="metrics-strip" style="padding:0;">
+          <div class="metric-pill-card">
+            <strong id="profWatching">0</strong>
+            <span>Watching</span>
+          </div>
+          <div class="metric-pill-card">
+            <strong id="profDropped">0</strong>
+            <span>Dropped</span>
+          </div>
+          <div class="metric-pill-card">
+            <strong id="profAvgPersonal">—</strong>
+            <span>My Avg</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-block">
+        <div class="greeting-eyebrow" style="margin-bottom:4px;">Affinity</div>
+        <h2 class="section-heading" style="margin-bottom:14px;">Most Watched Genres</h2>
+        <div id="topGenresContainer"></div>
+      </div>
+
+      <div class="profile-block">
+        <div class="greeting-eyebrow" style="margin-bottom:4px;">Acclaimed</div>
+        <h2 class="section-heading" style="margin-bottom:12px;">Highest Rated by You</h2>
+        <div id="profileTopRatedList" style="display:flex; flex-direction:column; gap:10px;"></div>
+      </div>
+    </section>
   </div>
+
+  <!-- ==========================================
+       FIXED IPHONE BOTTOM NAVIGATION BAR
+       ========================================== -->
+  <nav class="bottom-dock" aria-label="Main Navigation">
+    <div class="bottom-dock-inner">
+      <button class="dock-btn active" data-nav="home" onclick="navigateTo('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z"/>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button class="dock-btn" data-nav="discover" onclick="navigateTo('discover')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span>Discover</span>
+      </button>
+
+      <button class="dock-btn" data-nav="library" onclick="navigateTo('library')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span>My Library</span>
+      </button>
+
+      <button class="dock-btn" data-nav="watchlist" onclick="navigateTo('watchlist')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>Watchlist</span>
+      </button>
+
+      <button class="dock-btn" data-nav="profile" onclick="navigateTo('profile')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M5 20c1.6-3.5 4.2-5 7-5s5.4 1.5 7 5"/>
+        </svg>
+        <span>Profile</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==========================================
+       FULL-SCREEN CINEMATIC DETAIL & EDITOR SHEET
+       ========================================== -->
+  <aside id="detailSheet" class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button class="sheet-close-btn" onclick="closeDetailSheet()" aria-label="Close">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <div class="detail-inner">
+      <div class="detail-backdrop-wrap" id="detailBackdropWrap">
+        <img id="detailBackdropImg" class="detail-backdrop-img" src="" alt="" />
+        <div class="detail-backdrop-fade"></div>
+      </div>
+
+      <div class="detail-content">
+        <div class="detail-tag-row">
+          <span class="meta-tag imdb" id="detailRatingTag">★ IMDb —</span>
+          <span class="meta-tag" id="detailYearTag">—</span>
+          <span class="meta-tag" id="detailTypeTag">—</span>
+          <span class="meta-tag" id="detailImdbIdTag">tt0000000</span>
+        </div>
+
+        <h2 class="detail-headline" id="detailTitle">Title</h2>
+        <div class="detail-genre-line" id="detailGenre">Genre</div>
+        <p class="detail-plot" id="detailPlot">Plot summary</p>
+
+        <!-- Watch Status Selector (5 States) -->
+        <div class="editor-card">
+          <div class="editor-label">Watch Status</div>
+          <div class="status-grid" id="detailStatusChoices">
+            <button type="button" class="status-choice" data-val="Watchlist" onclick="setEditorStatus('Watchlist')">Watchlist</button>
+            <button type="button" class="status-choice" data-val="Watching" onclick="setEditorStatus('Watching')">Watching</button>
+            <button type="button" class="status-choice" data-val="Completed" onclick="setEditorStatus('Completed')">Completed</button>
+            <button type="button" class="status-choice" data-val="On Hold" onclick="setEditorStatus('On Hold')">On Hold</button>
+            <button type="button" class="status-choice" data-val="Dropped" onclick="setEditorStatus('Dropped')">Dropped</button>
+          </div>
+        </div>
+
+        <!-- TV Show Progress Tracker (Hidden for Movies) -->
+        <div class="editor-card" id="tvProgressCard" style="display:none;">
+          <div class="editor-label">
+            <span>Series Progress</span>
+            <span id="detailTotalSeasonsText" style="color:var(--text-muted); font-weight:500;"></span>
+          </div>
+          <div class="progress-grid">
+            <div class="stepper-unit">
+              <button type="button" class="step-btn" onclick="adjustTvProgress('season', -1)" aria-label="Decrease season">−</button>
+              <div class="step-readout">
+                <strong id="editorSeasonVal">1</strong>
+                <span>Season</span>
+              </div>
+              <button type="button" class="step-btn" onclick="adjustTvProgress('season', 1)" aria-label="Increase season">+</button>
+            </div>
+
+            <div class="stepper-unit">
+              <button type="button" class="step-btn" onclick="adjustTvProgress('episode', -1)" aria-label="Decrease episode">−</button>
+              <div class="step-readout">
+                <strong id="editorEpisodeVal">1</strong>
+                <span>Episode</span>
+              </div>
+              <button type="button" class="step-btn" onclick="adjustTvProgress('episode', 1)" aria-label="Increase episode">+</button>
+            </div>
+          </div>
+          <button type="button" class="mark-complete-btn" onclick="markSeriesCompleted()">Mark Series Completed</button>
+        </div>
+
+        <!-- Personal Rating (0 to 10) -->
+        <div class="editor-card">
+          <div class="editor-label">
+            <span>Personal Rating</span>
+            <span style="color:var(--text-muted); font-weight:400;">0.0 – 10.0</span>
+          </div>
+          <div class="slider-wrap">
+            <input id="editorRatingSlider" type="range" min="0" max="10" step="0.5" value="0" oninput="onRatingSlide(this.value)" />
+            <div class="score-display" id="editorRatingReadout">0.0</div>
+          </div>
+        </div>
+
+        <!-- Personal Review Editor -->
+        <div class="editor-card">
+          <div class="editor-label">
+            <span>Personal Review & Notes</span>
+            <span id="reviewModeBadge" style="color:var(--text-muted); font-weight:400;">Saved</span>
+          </div>
+          <textarea id="editorReviewInput" class="review-textarea" rows="4" placeholder="Write your impressions, scene notes, or critique…"></textarea>
+          <div class="review-footer-actions">
+            <button type="button" class="text-danger-btn" onclick="clearReviewText()">Delete Review</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- One-Thumb Sticky Save & Delete Actions -->
+    <div class="sheet-sticky-bar" id="sheetStickyBar">
+      <div class="sheet-sticky-inner">
+        <button type="button" class="btn-delete-title" onclick="confirmDeleteCurrentTitle()" aria-label="Remove from library">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+          </svg>
+        </button>
+        <button type="button" class="btn-save-main" id="saveTitleBtn" onclick="persistTitleUpdates()">Save Changes</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    /* ==========================================================
+       APPS SCRIPT BACKEND URL
+       ========================================================== */
+    const GAS_API_URL = 'YOUR_APPS_SCRIPT_EXEC_URL';
+
+    async function callServer(action, payload) {
+      const res = await fetch(GAS_API_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, payload: payload || {} })
+      });
+
+      const text = await res.text();
+      let json;
+      try {
+        json = JSON.parse(text);
+      } catch (e) {
+        throw new Error('Apps Script returned HTML instead of JSON. Check that "Who has access" is set to "Anyone" and you deployed a new version.');
+      }
+      if (!json.ok) {
+        throw new Error(json.error || 'Apps Script error');
+      }
+      return json.data;
+    }
+
+    /* ==========================================================
+       STATE MANAGEMENT
+       ========================================================== */
+    let libraryData = [];
+    let currentScreen = 'home';
+    let activeLibraryFilter = 'All';
+    let omdbSearchType = '';
+    let activeEditItem = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeGreeting();
+      setupKeyboardAwareness();
+      fetchLibraryFromServer();
+    });
+
+    function setTimeGreeting() {
+      const hr = new Date().getHours();
+      let label = 'Evening Screening';
+      if (hr < 12) label = 'Morning Matinee';
+      else if (hr < 17) label = 'Afternoon Feature';
+      document.getElementById('greetingText').textContent = label;
+    }
+
+    /* ==========================================================
+       GOOGLE APPS SCRIPT SERVER CALLS
+       ========================================================== */
+    function fetchLibraryFromServer() {
+      callServer('getLibrary')
+        .then((items) => {
+          libraryData = Array.isArray(items) ? items : [];
+          document.getElementById('homeLoader').style.display = 'none';
+          document.getElementById('homeContent').style.display = 'block';
+          renderAllViews();
+        })
+        .catch((err) => {
+          document.getElementById('homeLoader').innerHTML =
+            `<span>Unable to load Google Sheet database.<br>${escapeHtml(err.message || err)}</span>`;
+        });
+    }
+
+    function executeOmdbSearch(e) {
+      if (e) e.preventDefault();
+      const query = document.getElementById('omdbQueryInput').value.trim();
+      if (!query) return;
+
+      const container = document.getElementById('discoverResults');
+      container.innerHTML = `
+        <div class="spinner-box">
+          <div class="spinner"></div>
+          <span>Searching OMDb archive…</span>
+        </div>
+      `;
+
+      callServer('searchTitles', { query, type: omdbSearchType })
+        .then((results) => {
+          renderDiscoverResults(Array.isArray(results) ? results : []);
+        })
+        .catch((err) => {
+          container.innerHTML = `<div class="empty-panel" style="margin:12px 0;">Search failed: ${escapeHtml(err.message || 'Check your OMDb API key.')}</div>`;
+        });
+    }
+
+    function handleAddFromDiscover(imdbID, btnEl) {
+      if (libraryData.some(item => item.imdbID === imdbID)) {
+        showToast('Already in your BingeVault');
+        return;
+      }
+
+      const originalText = btnEl.innerHTML;
+      btnEl.disabled = true;
+      btnEl.textContent = 'Adding…';
+
+      callServer('addTitle', { imdbID })
+        .then((newItem) => {
+          if (newItem && newItem.imdbID) {
+            libraryData.unshift(newItem);
+            renderAllViews();
+            btnEl.classList.add('in-library');
+            btnEl.textContent = 'In Vault ✓';
+            showToast(`Added "${newItem.title}"`);
+          } else {
+            btnEl.disabled = false;
+            btnEl.innerHTML = originalText;
+            showToast('Could not add title');
+          }
+        })
+        .catch((err) => {
+          btnEl.disabled = false;
+          btnEl.innerHTML = originalText;
+          showToast(err.message || 'Error adding title');
+        });
+    }
+
+    function quickIncrementEpisode(imdbID, event) {
+      if (event) event.stopPropagation();
+      const item = libraryData.find(t => t.imdbID === imdbID);
+      if (!item) return;
+
+      const nextEp = (Number(item.episode) || 0) + 1;
+      const updates = { episode: nextEp };
+
+      item.episode = nextEp;
+      item.lastUpdated = new Date().toISOString();
+      renderAllViews();
+      showToast(`${item.title}: S${item.season || 1} E${nextEp}`);
+
+      callServer('updateTitle', { imdbID, updates })
+        .then((updatedItem) => {
+          if (updatedItem) {
+            const idx = libraryData.findIndex(t => t.imdbID === imdbID);
+            if (idx !== -1) libraryData[idx] = updatedItem;
+            renderAllViews();
+          }
+        })
+        .catch((err) => {
+          showToast('Sync error: ' + (err.message || 'Try again'));
+          fetchLibraryFromServer();
+        });
+    }
+
+    function quickStartWatching(imdbID, event) {
+      if (event) event.stopPropagation();
+      const item = libraryData.find(t => t.imdbID === imdbID);
+      if (!item) return;
+
+      const updates = {
+        status: 'Watching',
+        season: isSeries(item) ? (Number(item.season) || 1) : '',
+        episode: isSeries(item) ? (Number(item.episode) || 1) : ''
+      };
+
+      item.status = 'Watching';
+      if (isSeries(item)) {
+        item.season = updates.season;
+        item.episode = updates.episode;
+      }
+      renderAllViews();
+      showToast(`Started watching "${item.title}"`);
+
+      callServer('updateTitle', { imdbID, updates })
+        .then((updatedItem) => {
+          if (updatedItem) {
+            const idx = libraryData.findIndex(t => t.imdbID === imdbID);
+            if (idx !== -1) libraryData[idx] = updatedItem;
+            renderAllViews();
+          }
+        })
+        .catch((err) => {
+          showToast('Sync error: ' + (err.message || 'Failed'));
+          fetchLibraryFromServer();
+        });
+    }
+
+    function quickRemoveTitle(imdbID, event) {
+      if (event) event.stopPropagation();
+      const target = libraryData.find(t => t.imdbID === imdbID);
+      if (!target) return;
+
+      libraryData = libraryData.filter(t => t.imdbID !== imdbID);
+      renderAllViews();
+      showToast(`Removed "${target.title}"`);
+
+      callServer('deleteTitle', { imdbID })
+        .catch((err) => {
+          showToast('Delete failed: ' + (err.message || 'Error'));
+          fetchLibraryFromServer();
+        });
+    }
+
+    function persistTitleUpdates() {
+      if (!activeEditItem) return;
+      const saveBtn = document.getElementById('saveTitleBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Saving…';
+
+      const reviewVal = document.getElementById('editorReviewInput').value.trim();
+      const updates = {
+        status: activeEditItem.status,
+        personalRating: Number(activeEditItem.personalRating) || 0,
+        review: reviewVal,
+        season: isSeries(activeEditItem) ? (Number(activeEditItem.season) || 1) : '',
+        episode: isSeries(activeEditItem) ? (Number(activeEditItem.episode) || 1) : ''
+      };
+
+      callServer('updateTitle', { imdbID: activeEditItem.imdbID, updates })
+        .then((updatedItem) => {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Save Changes';
+          if (updatedItem) {
+            const idx = libraryData.findIndex(t => t.imdbID === activeEditItem.imdbID);
+            if (idx !== -1) libraryData[idx] = updatedItem;
+          }
+          renderAllViews();
+          closeDetailSheet();
+          showToast('Saved to Google Sheets');
+        })
+        .catch((err) => {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'Save Changes';
+          showToast('Save failed: ' + (err.message || 'Error'));
+        });
+    }
+
+    function confirmDeleteCurrentTitle() {
+      if (!activeEditItem) return;
+      const id = activeEditItem.imdbID;
+      const title = activeEditItem.title;
+      closeDetailSheet();
+      libraryData = libraryData.filter(t => t.imdbID !== id);
+      renderAllViews();
+      showToast(`Deleted "${title}"`);
+
+      callServer('deleteTitle', { imdbID: id })
+        .catch((err) => {
+          showToast('Delete failed: ' + (err.message || 'Error'));
+          fetchLibraryFromServer();
+        });
+    }
+
+    /* ==========================================================
+       NAVIGATION & DISCOVER HELPERS
+       ========================================================== */
+    function navigateTo(screenName) {
+      currentScreen = screenName;
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen-' + screenName).classList.add('active');
+
+      document.querySelectorAll('.dock-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === screenName);
+      });
+
+      const headers = {
+        home: 'Binge<em>Vault</em>',
+        discover: 'Dis<em>cover</em>',
+        library: 'My <em>Library</em>',
+        watchlist: 'Watch<em>list</em>',
+        profile: 'Pro<em>file</em>'
+      };
+      document.getElementById('pageWordmark').innerHTML = headers[screenName] || 'Binge<em>Vault</em>';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToSearch() {
+      navigateTo('discover');
+      setTimeout(() => {
+        document.getElementById('omdbQueryInput').focus();
+      }, 150);
+    }
+
+    function setOmdbType(type, btn) {
+      omdbSearchType = type;
+      document.querySelectorAll('[data-omdb-type]').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      if (document.getElementById('omdbQueryInput').value.trim()) {
+        executeOmdbSearch();
+      }
+    }
+
+    /* ==========================================================
+       RENDERING PIPELINE (100% DYNAMIC FROM SHEET DATA)
+       ========================================================== */
+    function renderAllViews() {
+      renderHome();
+      renderLibrary();
+      renderWatchlist();
+      renderProfile();
+    }
+
+    function renderHome() {
+      const total = libraryData.length;
+      const watching = libraryData.filter(i => i.status === 'Watching');
+      const completed = libraryData.filter(i => i.status === 'Completed');
+      const watchlist = libraryData.filter(i => i.status === 'Watchlist');
+      const movies = libraryData.filter(i => !isSeries(i));
+      const series = libraryData.filter(i => isSeries(i));
+
+      const imdbValid = libraryData.filter(i => parseFloat(i.rating) > 0);
+      const avgImdb = imdbValid.length
+        ? (imdbValid.reduce((s, i) => s + parseFloat(i.rating), 0) / imdbValid.length).toFixed(1)
+        : '—';
+
+      const personalValid = libraryData.filter(i => parseFloat(i.personalRating) > 0);
+      const avgPersonal = personalValid.length
+        ? (personalValid.reduce((s, i) => s + parseFloat(i.personalRating), 0) / personalValid.length).toFixed(1)
+        : '—';
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statWatching').textContent = watching.length;
+      document.getElementById('statCompleted').textContent = completed.length;
+      document.getElementById('statWatchlist').textContent = watchlist.length;
+      document.getElementById('statMoviesCount').textContent = movies.length;
+      document.getElementById('statShowsCount').textContent = series.length;
+      document.getElementById('statAvgImdb').textContent = avgImdb;
+      document.getElementById('statAvgPersonal').textContent = avgPersonal;
+
+      // Continue Watching Rail
+      const cwRail = document.getElementById('continueWatchingRail');
+      document.getElementById('cwCountLabel').textContent = `${watching.length} active`;
+
+      if (watching.length === 0) {
+        cwRail.innerHTML = `<div class="empty-panel" style="margin:0; width:100%;">No titles currently marked as Watching.</div>`;
+      } else {
+        cwRail.innerHTML = watching.map(item => {
+          const seriesFlag = isSeries(item);
+          const sNum = Number(item.season) || 1;
+          const eNum = Number(item.episode) || 1;
+          const totalS = Number(item.totalSeasons) || 0;
+          const pct = seriesFlag
+            ? (totalS > 0 ? Math.min(95, Math.max(12, Math.round((sNum / totalS) * 100))) : Math.min(90, eNum * 10))
+            : 50;
+
+          const posterHtml = hasValidPoster(item.poster)
+            ? `<img class="cw-poster" src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.title)}" onclick="openDetailSheet('${item.imdbID}')" />`
+            : `<div class="cw-poster" style="display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:24px;color:var(--accent-cream);" onclick="openDetailSheet('${item.imdbID}')">${escapeHtml((item.title || 'B')[0])}</div>`;
+
+          return `
+            <article class="cw-card">
+              ${posterHtml}
+              <div class="cw-content">
+                <div>
+                  <h3 class="cw-title" onclick="openDetailSheet('${item.imdbID}')">${escapeHtml(item.title)}</h3>
+                  <div class="cw-ep-label">${seriesFlag ? `Season ${sNum} · Episode ${eNum}` : `Film · ${escapeHtml(item.year || '')}`}</div>
+                  <div class="cw-progress-bar">
+                    <div class="cw-progress-fill" style="width:${pct}%"></div>
+                  </div>
+                </div>
+                ${seriesFlag
+                  ? `<button type="button" class="cw-quick-btn" onclick="quickIncrementEpisode('${item.imdbID}', event)">+1 Ep (E${eNum + 1})</button>`
+                  : `<button type="button" class="cw-quick-btn" onclick="openDetailSheet('${item.imdbID}')">Update Status</button>`
+                }
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // Recently Added Grid (Top 4 newest)
+      const recentSorted = [...libraryData].sort((a, b) => new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0)).slice(0, 4);
+      const recentGrid = document.getElementById('recentAddedGrid');
+      if (recentSorted.length === 0) {
+        recentGrid.innerHTML = `<div class="empty-panel" style="grid-column:1/-1; margin:0;">Your vault is empty. Tap the search icon above to add your first movie or series.</div>`;
+      } else {
+        recentGrid.innerHTML = recentSorted.map(buildPosterCardHtml).join('');
+      }
+
+      // Personal Highlights
+      const highlights = [];
+      if (personalValid.length > 0) {
+        const topPersonal = [...personalValid].sort((a, b) => parseFloat(b.personalRating) - parseFloat(a.personalRating))[0];
+        highlights.push({
+          tag: 'Highest Personal Rating',
+          item: topPersonal,
+          score: `${parseFloat(topPersonal.personalRating).toFixed(1)} / 10`
+        });
+      }
+      if (imdbValid.length > 0) {
+        const topImdb = [...imdbValid].sort((a, b) => parseFloat(b.rating) - parseFloat(a.rating))[0];
+        highlights.push({
+          tag: 'Highest IMDb Acclaim',
+          item: topImdb,
+          score: `★ ${parseFloat(topImdb.rating).toFixed(1)}`
+        });
+      }
+      if (completed.length > 0) {
+        const latestCompleted = [...completed].sort((a, b) => new Date(b.lastUpdated || 0) - new Date(a.lastUpdated || 0))[0];
+        highlights.push({
+          tag: 'Recently Completed',
+          item: latestCompleted,
+          score: latestCompleted.year || 'Done'
+        });
+      }
+
+      const hlContainer = document.getElementById('highlightsList');
+      if (highlights.length === 0) {
+        hlContainer.innerHTML = `<div class="empty-panel" style="margin:0;">Rate or complete titles to unlock personal highlights.</div>`;
+      } else {
+        hlContainer.innerHTML = highlights.map(h => `
+          <div class="highlight-row" onclick="openDetailSheet('${h.item.imdbID}')">
+            <div>
+              <div class="highlight-tag">${h.tag}</div>
+              <div class="highlight-name">${escapeHtml(h.item.title)}</div>
+            </div>
+            <div class="highlight-score">${escapeHtml(String(h.score))}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderDiscoverResults(results) {
+      const container = document.getElementById('discoverResults');
+      if (!results.length) {
+        container.innerHTML = `<div class="empty-panel" style="margin:12px 0;">No titles matched your search. Try another keyword.</div>`;
+        return;
+      }
+
+      container.innerHTML = results.map(item => {
+        const alreadySaved = libraryData.some(lib => lib.imdbID === item.imdbID);
+        const posterEl = hasValidPoster(item.poster)
+          ? `<img class="discover-poster" src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
+          : `<div class="discover-poster" style="display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:26px;color:var(--accent-cream);">${escapeHtml((item.title || '?')[0])}</div>`;
+
+        return `
+          <article class="discover-card">
+            ${posterEl}
+            <div class="discover-info">
+              <h3 class="discover-title">${escapeHtml(item.title)}</h3>
+              <div class="discover-meta">
+                ${escapeHtml(item.year || '—')} · ${item.type === 'series' ? 'TV Series' : 'Movie'}
+                ${item.rating && item.rating !== 'N/A' ? ` · ★ ${escapeHtml(String(item.rating))}` : ''}
+              </div>
+              <div class="discover-genre">${escapeHtml(item.genre || item.plot || 'OMDb Catalog')}</div>
+              <button
+                type="button"
+                class="add-vault-btn ${alreadySaved ? 'in-library' : ''}"
+                ${alreadySaved ? 'disabled' : ''}
+                onclick="handleAddFromDiscover('${escapeHtml(item.imdbID)}', this)"
+              >
+                ${alreadySaved ? 'In Vault ✓' : '+ Add to BingeVault'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function setLibraryFilter(filterVal, btn) {
+      activeLibraryFilter = filterVal;
+      document.querySelectorAll('#libraryFilterBar .filter-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderLibrary();
+    }
+
+    function renderLibrary() {
+      let filtered = [...libraryData];
+
+      if (activeLibraryFilter === 'movie') {
+        filtered = filtered.filter(i => !isSeries(i));
+      } else if (activeLibraryFilter === 'series') {
+        filtered = filtered.filter(i => isSeries(i));
+      } else if (activeLibraryFilter !== 'All') {
+        filtered = filtered.filter(i => i.status === activeLibraryFilter);
+      }
+
+      const sortBy = document.getElementById('librarySortSelect').value;
+      filtered.sort((a, b) => {
+        if (sortBy === 'imdb') return (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0);
+        if (sortBy === 'personal') return (parseFloat(b.personalRating) || 0) - (parseFloat(a.personalRating) || 0);
+        if (sortBy === 'year') return (parseInt(b.year, 10) || 0) - (parseInt(a.year, 10) || 0);
+        if (sortBy === 'alpha') return String(a.title || '').localeCompare(String(b.title || ''));
+        return new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0);
+      });
+
+      document.getElementById('libraryCountLabel').textContent = `${filtered.length} ${filtered.length === 1 ? 'title' : 'titles'}`;
+      const grid = document.getElementById('libraryGrid');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-panel" style="grid-column:1/-1; margin:0;">No titles in this view.</div>`;
+      } else {
+        grid.innerHTML = filtered.map(buildPosterCardHtml).join('');
+      }
+    }
+
+    function renderWatchlist() {
+      const q = document.getElementById('watchlistSearchInput').value.trim().toLowerCase();
+      const sortBy = document.getElementById('watchlistSortSelect').value;
+
+      let list = libraryData.filter(i => i.status === 'Watchlist');
+      if (q) {
+        list = list.filter(i =>
+          String(i.title || '').toLowerCase().includes(q) ||
+          String(i.genre || '').toLowerCase().includes(q)
+        );
+      }
+
+      if (sortBy === 'imdb') {
+        list.sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
+      } else {
+        list.sort((a, b) => new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0));
+      }
+
+      document.getElementById('watchlistCountLabel').textContent = `${list.length} queued`;
+      const grid = document.getElementById('watchlistGrid');
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-panel" style="grid-column:1/-1; margin:0;">Your watchlist queue is clear.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(item => `
+        <div style="display:flex; flex-direction:column;">
+          ${buildPosterCardHtml(item)}
+          <div class="wl-actions">
+            <button type="button" class="wl-start-btn" onclick="quickStartWatching('${item.imdbID}', event)">Start Watching</button>
+            <button type="button" class="wl-remove-btn" onclick="quickRemoveTitle('${item.imdbID}', event)" aria-label="Remove">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderProfile() {
+      const moviesWatched = libraryData.filter(i => !isSeries(i) && i.status === 'Completed').length;
+      const showsTracked = libraryData.filter(i => isSeries(i)).length;
+      const completed = libraryData.filter(i => i.status === 'Completed').length;
+      const watching = libraryData.filter(i => i.status === 'Watching').length;
+      const dropped = libraryData.filter(i => i.status === 'Dropped').length;
+
+      const personalValid = libraryData.filter(i => parseFloat(i.personalRating) > 0);
+      const avgPersonal = personalValid.length
+        ? (personalValid.reduce((s, i) => s + parseFloat(i.personalRating), 0) / personalValid.length).toFixed(1)
+        : '—';
+
+      document.getElementById('profMoviesWatched').textContent = moviesWatched;
+      document.getElementById('profShowsTracked').textContent = showsTracked;
+      document.getElementById('profCompleted').textContent = completed;
+      document.getElementById('profWatching').textContent = watching;
+      document.getElementById('profDropped').textContent = dropped;
+      document.getElementById('profAvgPersonal').textContent = avgPersonal;
+
+      // Genre Frequency Calculation
+      const genreCounts = {};
+      libraryData.forEach(item => {
+        if (!item.genre || item.genre === 'N/A') return;
+        String(item.genre).split(',').forEach(g => {
+          const clean = g.trim();
+          if (clean) genreCounts[clean] = (genreCounts[clean] || 0) + 1;
+        });
+      });
+
+      const sortedGenres = Object.entries(genreCounts).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const genreBox = document.getElementById('topGenresContainer');
+
+      if (sortedGenres.length === 0) {
+        genreBox.innerHTML = `<div class="section-caption">Add titles to analyze genre preferences.</div>`;
+      } else {
+        const maxCount = sortedGenres[0][1];
+        genreBox.innerHTML = sortedGenres.map(([name, count]) => {
+          const pct = Math.round((count / maxCount) * 100);
+          return `
+            <div class="genre-bar-row">
+              <div class="genre-bar-label">
+                <span>${escapeHtml(name)}</span>
+                <span style="color:var(--text-muted);">${count}</span>
+              </div>
+              <div class="genre-bar-track">
+                <div class="genre-bar-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Highest Personal-Rated Titles
+      const topRated = [...personalValid]
+        .sort((a, b) => parseFloat(b.personalRating) - parseFloat(a.personalRating))
+        .slice(0, 5);
+
+      const topContainer = document.getElementById('profileTopRatedList');
+      if (topRated.length === 0) {
+        topContainer.innerHTML = `<div class="section-caption">No personal ratings recorded yet.</div>`;
+      } else {
+        topContainer.innerHTML = topRated.map(item => `
+          <div class="highlight-row" onclick="openDetailSheet('${item.imdbID}')">
+            <div>
+              <div class="highlight-name">${escapeHtml(item.title)}</div>
+              <div class="section-caption">${escapeHtml(item.year || '')} · ${isSeries(item) ? 'Series' : 'Film'}</div>
+            </div>
+            <div class="highlight-score">${parseFloat(item.personalRating).toFixed(1)}</div>
+          </div>
+        `).join('');
+      }
+    }
+
+    function buildPosterCardHtml(item) {
+      const imdbVal = item.rating && item.rating !== 'N/A' ? `★ ${escapeHtml(String(item.rating))}` : '★ —';
+      const pVal = parseFloat(item.personalRating);
+      const personalBadge = pVal > 0 ? `<span class="badge-personal">${pVal.toFixed(1)}</span>` : '';
+
+      const mediaHtml = hasValidPoster(item.poster)
+        ? `<img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+           <div class="poster-fallback" style="display:none;">
+             <span>${isSeries(item) ? 'Series' : 'Film'}</span>
+             <strong>${escapeHtml(item.title)}</strong>
+             <span>${escapeHtml(item.year || '')}</span>
+           </div>`
+        : `<div class="poster-fallback">
+             <span>${isSeries(item) ? 'Series' : 'Film'}</span>
+             <strong>${escapeHtml(item.title)}</strong>
+             <span>${escapeHtml(item.year || '')}</span>
+           </div>`;
+
+      return `
+        <article class="poster-item" onclick="openDetailSheet('${item.imdbID}')">
+          <div class="poster-box">
+            ${mediaHtml}
+            <div class="poster-vignette"></div>
+            <span class="badge-imdb">${imdbVal}</span>
+            ${personalBadge}
+            <span class="badge-status" data-status="${escapeHtml(item.status || 'Watchlist')}">${escapeHtml(item.status || 'Watchlist')}</span>
+          </div>
+          <h3 class="poster-title">${escapeHtml(item.title)}</h3>
+          <div class="poster-meta">
+            <span>${escapeHtml(item.year || '—')}</span>
+            <span>${isSeries(item) ? `S${item.season || 1}·E${item.episode || 1}` : 'Film'}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    /* ==========================================================
+       FULL-SCREEN DETAIL SHEET & EDITORS
+       ========================================================== */
+    function openDetailSheet(imdbID) {
+      const found = libraryData.find(t => t.imdbID === imdbID);
+      if (!found) return;
+
+      activeEditItem = JSON.parse(JSON.stringify(found));
+
+      const backdropImg = document.getElementById('detailBackdropImg');
+      if (hasValidPoster(activeEditItem.poster)) {
+        backdropImg.src = activeEditItem.poster;
+        backdropImg.style.display = 'block';
+      } else {
+        backdropImg.style.display = 'none';
+      }
+
+      document.getElementById('detailRatingTag').textContent =
+        activeEditItem.rating && activeEditItem.rating !== 'N/A' ? `★ IMDb ${activeEditItem.rating}` : '★ IMDb N/A';
+      document.getElementById('detailYearTag').textContent = activeEditItem.year || '—';
+      document.getElementById('detailTypeTag').textContent = isSeries(activeEditItem) ? 'TV Series' : 'Movie';
+      document.getElementById('detailImdbIdTag').textContent = activeEditItem.imdbID;
+      document.getElementById('detailTitle').textContent = activeEditItem.title;
+      document.getElementById('detailGenre').textContent = activeEditItem.genre || '';
+      document.getElementById('detailPlot').textContent = activeEditItem.plot || 'No plot synopsis recorded.';
+
+      setEditorStatus(activeEditItem.status || 'Watchlist');
+
+      const tvCard = document.getElementById('tvProgressCard');
+      if (isSeries(activeEditItem)) {
+        tvCard.style.display = 'block';
+        activeEditItem.season = Number(activeEditItem.season) || 1;
+        activeEditItem.episode = Number(activeEditItem.episode) || 1;
+        document.getElementById('editorSeasonVal').textContent = activeEditItem.season;
+        document.getElementById('editorEpisodeVal').textContent = activeEditItem.episode;
+        document.getElementById('detailTotalSeasonsText').textContent =
+          activeEditItem.totalSeasons && activeEditItem.totalSeasons !== 'N/A'
+            ? `${activeEditItem.totalSeasons} Seasons Total`
+            : '';
+      } else {
+        tvCard.style.display = 'none';
+      }
+
+      const ratingVal = parseFloat(activeEditItem.personalRating) || 0;
+      document.getElementById('editorRatingSlider').value = ratingVal;
+      document.getElementById('editorRatingReadout').textContent = ratingVal.toFixed(1);
+
+      document.getElementById('editorReviewInput').value = activeEditItem.review || '';
+      document.getElementById('reviewModeBadge').textContent = activeEditItem.review ? 'Saved Note' : 'Draft';
+
+      const sheet = document.getElementById('detailSheet');
+      sheet.scrollTop = 0;
+      sheet.classList.add('open');
+    }
+
+    function closeDetailSheet() {
+      document.getElementById('detailSheet').classList.remove('open');
+      activeEditItem = null;
+    }
+
+    function setEditorStatus(statusVal) {
+      if (!activeEditItem) return;
+      activeEditItem.status = statusVal;
+      document.querySelectorAll('#detailStatusChoices .status-choice').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === statusVal);
+      });
+    }
+
+    function adjustTvProgress(field, delta) {
+      if (!activeEditItem) return;
+      const current = Number(activeEditItem[field]) || 1;
+      const next = Math.max(1, current + delta);
+      activeEditItem[field] = next;
+      if (field === 'season') {
+        document.getElementById('editorSeasonVal').textContent = next;
+      } else {
+        document.getElementById('editorEpisodeVal').textContent = next;
+      }
+      if (activeEditItem.status === 'Watchlist') {
+        setEditorStatus('Watching');
+      }
+    }
+
+    function markSeriesCompleted() {
+      if (!activeEditItem) return;
+      setEditorStatus('Completed');
+      showToast('Marked Completed — tap Save Changes');
+    }
+
+    function onRatingSlide(val) {
+      if (!activeEditItem) return;
+      const num = parseFloat(val) || 0;
+      activeEditItem.personalRating = num;
+      document.getElementById('editorRatingReadout').textContent = num.toFixed(1);
+    }
+
+    function clearReviewText() {
+      document.getElementById('editorReviewInput').value = '';
+      document.getElementById('reviewModeBadge').textContent = 'Cleared (Save to apply)';
+    }
+
+    /* ==========================================================
+       UTILITIES & IOS SAFARI KEYBOARD HANDLING
+       ========================================================== */
+    function setupKeyboardAwareness() {
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => {
+          const bar = document.getElementById('sheetStickyBar');
+          if (!bar) return;
+          const keyboardHeight = window.innerHeight - window.visualViewport.height;
+          bar.style.transform = keyboardHeight > 60 ? `translateY(-${keyboardHeight}px)` : 'translateY(0)';
+        });
+      }
+    }
+
+    function isSeries(item) {
+      const t = String(item.type || '').toLowerCase();
+      return t === 'series' || t === 'tv' || t === 'tv show';
+    }
+
+    function hasValidPoster(url) {
+      return url && typeof url === 'string' && url !== 'N/A' && url.startsWith('http');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
 </body>
 </html>
