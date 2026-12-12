@@ -7,36 +7,43 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BingeVault" />
-  <meta name="theme-color" content="#5B0F18" />
+  <meta name="theme-color" content="#09080A" />
   <title>BingeVault</title>
 
-  <!-- Data-URI Apple Touch Icon (Deep Black & Soft Cream Monogram on Burgundy Wine) -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%235B0F18'/%3E%3Crect x='14' y='14' width='152' height='152' rx='30' fill='%230B0B0B' fill-opacity='0.65' stroke='%230B0B0B' stroke-width='2.5'/%3E%3Ctext x='90' y='114' text-anchor='middle' font-family='Georgia,serif' font-size='84' fill='%23F8F1E7'%3EB%3C/text%3E%3C/svg%3E" />
+  <!-- Data-URI Apple Touch Icon -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%2309080A'/%3E%3Crect x='14' y='14' width='152' height='152' rx='30' fill='%23FF371E' fill-opacity='0.14' stroke='%23FF371E' stroke-opacity='0.65' stroke-width='2.5'/%3E%3Ctext x='90' y='114' text-anchor='middle' font-family='Georgia,serif' font-size='84' fill='%23F8F1E7'%3EB%3C/text%3E%3C/svg%3E" />
 
-  <!-- Editorial & Contemporary Typography -->
+  <!-- Updated Figma Typography: Matangi (Words) & Sixtyfour Convergence (Numbers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Matangi:wght@300..900&family=Sixtyfour+Convergence&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       color-scheme: dark;
 
-      /* BingeVault Swapped Palette: Burgundy Wine Canvas + Deep Black Surfaces + Soft Cream Ink */
-      --bg-canvas: #5B0F18;
-      --bg-elevated: #0B0B0B;
-      --bg-surface: #171414;
-      --accent-black: #0B0B0B;
-      --accent-burgundy: #5B0F18;
+      /* Synced from Figma Variables */
+      --bg-canvas: #09080A;
+      --bg-elevated: #080708;
+      --bg-surface: #100A0A;
+      --accent-signal: #FF371E;
       --accent-cream: #F8F1E7;
       --text-primary: #F8F1E7;
       --text-muted: rgba(248, 241, 231, 0.65);
+      --text-eyebrow: rgba(248, 241, 231, 0.74);
 
-      /* Frosted Deep Black Glass & Hairlines */
-      --glass-surface: rgba(11, 11, 11, 0.82);
-      --glass-surface-heavy: rgba(11, 11, 11, 0.94);
-      --glass-border: rgba(248, 241, 231, 0.14);
-      --glass-specular: rgba(248, 241, 231, 0.07);
+      /* Glass & Borders */
+      --glass-surface: rgba(8, 7, 8, 0.78);
+      --glass-surface-heavy: rgba(8, 7, 8, 0.94);
+      --glass-border: rgba(248, 241, 231, 0.08);
+      --border-strong: rgba(248, 241, 231, 0.30);
+
+      /* Card Radial Glow (Matches Figma) */
+      --card-glow: radial-gradient(ellipse 85% 75% at 72% 0%, rgba(255, 55, 30, 0.32) 0%, rgba(255, 86, 41, 0.14) 42%, transparent 80%);
+
+      /* Typography */
+      --font-word: "Matangi", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-num: "Sixtyfour Convergence", monospace;
 
       /* iPhone 15 Safe Area & Layout Constants */
       --safe-top: env(safe-area-inset-top, 47px);
@@ -74,23 +81,41 @@
       min-height: 100dvh;
       background-color: var(--bg-canvas);
       color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", sans-serif;
+      font-family: var(--font-word);
       overscroll-behavior-y: none;
     }
 
-    /* Warm Burgundy Screening-Room Lighting */
+    button, input, select, textarea {
+      font-family: var(--font-word);
+    }
+
+    /* Sixtyfour Convergence for All Numbers */
+    .num {
+      font-family: var(--font-num);
+      font-variation-settings: "BLED" 0, "SCAN" 0, "XELA" 0, "YELA" 0;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .num-inline {
+      font-family: var(--font-num);
+      font-variation-settings: "BLED" 0, "SCAN" 0, "XELA" 0, "YELA" 0;
+      font-size: 0.82em;
+      vertical-align: baseline;
+    }
+
+    /* Ambient Spotlight Stage (Synced from Figma) */
     .ambient-stage {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 85% 44% at 88% -4%, rgba(11, 11, 11, 0.42) 0%, transparent 65%),
-        radial-gradient(ellipse 70% 40% at 10% 30%, rgba(248, 241, 231, 0.05) 0%, transparent 60%),
-        linear-gradient(180deg, #5B0F18 0%, #4B0B13 55%, #34070D 100%);
+        radial-gradient(ellipse 80% 48% at 75% 0%, rgba(255, 55, 30, 0.56) 0%, rgba(255, 55, 30, 0.22) 40%, transparent 80%),
+        #09080A;
     }
 
-    /* Top Safe-Area Scrim to Keep Status Bar Area Burgundy */
+    /* Top Safe-Area Scrim */
     .top-safe-scrim {
       position: fixed;
       top: 0;
@@ -99,10 +124,10 @@
       height: calc(var(--safe-top) + 10px);
       z-index: 80;
       pointer-events: none;
-      background: linear-gradient(180deg, #5B0F18 0%, rgba(91, 15, 24, 0.85) 60%, rgba(91, 15, 24, 0) 100%);
+      background: linear-gradient(180deg, rgba(9, 8, 10, 0.72) 0%, rgba(9, 8, 10, 0) 100%);
     }
 
-    /* Main Viewport Container (Optimized for iPhone 15 393px, gracefully centered on larger screens) */
+    /* Main Viewport Container */
     .app-viewport {
       width: 100%;
       max-width: 440px;
@@ -130,25 +155,28 @@
     }
 
     .greeting-eyebrow {
+      font-family: var(--font-word);
       font-size: 11px;
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(248, 241, 231, 0.74);
+      color: var(--text-eyebrow);
     }
 
     .wordmark {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 36px;
-      line-height: 1;
-      font-weight: 400;
-      letter-spacing: -0.02em;
+      font-family: var(--font-word);
+      font-size: 32px;
+      line-height: 1.05;
+      font-weight: 300;
+      letter-spacing: -0.01em;
       margin: 0;
       color: var(--text-primary);
+      text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
     }
 
     .wordmark em {
-      font-style: italic;
+      font-style: normal;
+      font-weight: 400;
       color: var(--accent-cream);
     }
 
@@ -171,14 +199,13 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: inset 0 1px 0 var(--glass-specular);
       transition: transform 0.18s var(--ease-ios), border-color 0.2s, background 0.2s;
     }
 
     .icon-circle-btn:active {
       transform: scale(0.92);
-      border-color: var(--accent-cream);
-      background: var(--accent-black);
+      border-color: var(--border-strong);
+      background: var(--bg-elevated);
     }
 
     /* View Transitions */
@@ -205,10 +232,10 @@
     }
 
     .section-heading {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 25px;
-      font-weight: 400;
-      line-height: 1.1;
+      font-family: var(--font-word);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.15;
       letter-spacing: -0.01em;
       margin: 0;
       color: var(--text-primary);
@@ -224,19 +251,19 @@
     .bento-stats {
       padding: 0 20px 24px;
       display: grid;
-      grid-template-columns: 1.18fr 1fr;
+      grid-template-columns: 1.12fr 1fr;
       grid-template-rows: auto auto;
       gap: 10px;
     }
 
     .bento-card {
-      background: var(--glass-surface);
+      background: var(--card-glow), var(--glass-surface);
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border-radius: var(--radius-md);
       padding: 14px 15px;
-      box-shadow: inset 0 1px 0 var(--glass-specular), 0 10px 26px rgba(11, 11, 11, 0.35);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -244,27 +271,27 @@
 
     .bento-card.featured {
       grid-row: span 2;
-      background: linear-gradient(155deg, #0B0B0B 0%, #151313 100%);
-      border-color: rgba(248, 241, 231, 0.24);
+      background: var(--card-glow), var(--bg-elevated);
+      border: 1px solid var(--border-strong);
       padding: 16px;
     }
 
     .bento-eyebrow {
+      font-family: var(--font-word);
       font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
     }
 
     .bento-card.featured .bento-eyebrow {
-      color: rgba(248, 241, 231, 0.78);
+      color: var(--text-eyebrow);
     }
 
     .bento-hero-num {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 52px;
-      line-height: 0.95;
+      font-size: clamp(34px, 9.5vw, 42px);
+      line-height: 1.05;
       color: var(--accent-cream);
       margin: 12px 0 8px;
     }
@@ -279,9 +306,10 @@
 
     .mini-stat strong {
       display: block;
-      font-size: 16px;
-      font-weight: 600;
+      font-size: 14px;
+      font-weight: 400;
       color: var(--text-primary);
+      margin-bottom: 2px;
     }
 
     .mini-stat span {
@@ -293,17 +321,17 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      margin-top: 6px;
+      margin-top: 8px;
+      gap: 6px;
     }
 
     .bento-num {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 30px;
-      line-height: 1;
+      font-size: 20px;
+      line-height: 1.2;
       color: var(--text-primary);
     }
 
-    /* Secondary 3-Column Strip for Watchlist & Averages */
+    /* Secondary 3-Column Strip */
     .metrics-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -320,18 +348,17 @@
 
     .metric-pill-card strong {
       display: block;
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 400;
       color: var(--accent-cream);
-      line-height: 1.1;
+      line-height: 1.2;
     }
 
     .metric-pill-card span {
       display: block;
       font-size: 11px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     /* Continue Watching Horizontal Editorial Rail */
@@ -352,7 +379,7 @@
     .cw-card {
       flex: 0 0 286px;
       scroll-snap-align: start;
-      background: var(--glass-surface);
+      background: var(--card-glow), var(--glass-surface);
       border: 1px solid var(--glass-border);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
@@ -361,7 +388,7 @@
       display: flex;
       gap: 12px;
       align-items: center;
-      box-shadow: inset 0 1px 0 var(--glass-specular), 0 10px 26px rgba(11, 11, 11, 0.35);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
       transition: transform 0.18s var(--ease-ios);
     }
 
@@ -376,7 +403,7 @@
       object-fit: cover;
       flex-shrink: 0;
       background: var(--bg-surface);
-      border: 1px solid rgba(248, 241, 231, 0.12);
+      border: 1px solid rgba(248, 241, 231, 0.1);
       cursor: pointer;
     }
 
@@ -402,8 +429,7 @@
 
     .cw-ep-label {
       font-size: 12px;
-      color: var(--accent-cream);
-      opacity: 0.82;
+      color: var(--text-eyebrow);
       font-weight: 500;
     }
 
@@ -418,7 +444,7 @@
 
     .cw-progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #8A1B28, var(--accent-cream));
+      background: var(--accent-signal);
       border-radius: 99px;
     }
 
@@ -427,7 +453,7 @@
       min-height: 34px;
       padding: 0 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(248, 241, 231, 0.22);
+      border: 1px solid var(--border-strong);
       background: var(--bg-surface);
       color: var(--accent-cream);
       font-size: 12px;
@@ -469,9 +495,9 @@
       aspect-ratio: 2 / 3;
       border-radius: var(--radius-md);
       overflow: hidden;
-      background: var(--accent-black);
-      border: 1px solid rgba(248, 241, 231, 0.14);
-      box-shadow: 0 12px 28px rgba(11, 11, 11, 0.48);
+      background: var(--bg-elevated);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
 
     .poster-box img {
@@ -489,20 +515,20 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: linear-gradient(155deg, #1A1616 0%, #0B0B0B 100%);
+      background: linear-gradient(155deg, #1C1616 0%, #080708 100%);
     }
 
     .poster-fallback span {
       font-size: 10px;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(248, 241, 231, 0.65);
+      color: var(--text-muted);
     }
 
     .poster-fallback strong {
-      font-family: "Instrument Serif", Georgia, serif;
+      font-family: var(--font-word);
       font-size: 22px;
-      font-weight: 400;
+      font-weight: 700;
       line-height: 1.15;
       color: var(--text-primary);
     }
@@ -510,7 +536,7 @@
     .poster-vignette {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(11, 11, 11, 0.88) 0%, transparent 38%);
+      background: linear-gradient(to top, rgba(8, 7, 8, 0.9) 0%, transparent 38%);
       pointer-events: none;
     }
 
@@ -520,10 +546,10 @@
       left: 8px;
       padding: 4px 8px;
       border-radius: 8px;
-      background: rgba(11, 11, 11, 0.86);
+      background: rgba(8, 7, 8, 0.88);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(248, 241, 231, 0.22);
+      border: 1px solid var(--glass-border);
       font-size: 11px;
       font-weight: 600;
       color: var(--accent-cream);
@@ -538,10 +564,10 @@
       right: 8px;
       padding: 4px 7px;
       border-radius: 8px;
-      background: var(--accent-black);
-      border: 1px solid rgba(248, 241, 231, 0.35);
-      font-size: 11px;
-      font-weight: 700;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      font-size: 10px;
+      font-weight: 400;
       color: var(--accent-cream);
     }
 
@@ -555,7 +581,7 @@
       font-weight: 600;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      background: rgba(11, 11, 11, 0.86);
+      background: rgba(8, 7, 8, 0.88);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid rgba(248, 241, 231, 0.16);
@@ -563,13 +589,12 @@
     }
 
     .badge-status[data-status="Watching"] {
-      background: var(--accent-black);
-      border-color: rgba(248, 241, 231, 0.45);
+      border-color: var(--border-strong);
       color: var(--accent-cream);
     }
 
     .badge-status[data-status="Completed"] {
-      border-color: rgba(248, 241, 231, 0.35);
+      border-color: var(--border-strong);
       color: var(--accent-cream);
     }
 
@@ -632,8 +657,7 @@
     }
 
     .highlight-score {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 24px;
+      font-size: 16px;
       color: var(--accent-cream);
       flex-shrink: 0;
     }
@@ -648,7 +672,7 @@
       align-items: center;
       height: 48px;
       background: var(--bg-elevated);
-      border: 1px solid var(--glass-border);
+      border: 1px solid rgba(248, 241, 231, 0.14);
       border-radius: var(--radius-md);
       padding: 0 14px;
       gap: 10px;
@@ -664,7 +688,6 @@
       border: none;
       background: transparent;
       color: var(--text-primary);
-      font-family: inherit;
       font-size: 16px;
       outline: none;
     }
@@ -680,7 +703,7 @@
       border-radius: 9px;
       border: none;
       background: var(--accent-cream);
-      color: var(--accent-black);
+      color: var(--bg-elevated);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -703,7 +726,7 @@
       min-height: 38px;
       padding: 0 14px;
       border-radius: var(--radius-pill);
-      border: 1px solid var(--glass-border);
+      border: 1px solid rgba(248, 241, 231, 0.14);
       background: var(--glass-surface);
       color: var(--text-muted);
       font-size: 13px;
@@ -715,7 +738,7 @@
 
     .filter-chip.active {
       background: var(--accent-cream);
-      color: var(--accent-black);
+      color: var(--bg-elevated);
       border-color: var(--accent-cream);
       font-weight: 600;
     }
@@ -731,10 +754,9 @@
       min-height: 38px;
       padding: 0 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--glass-border);
+      border: 1px solid rgba(248, 241, 231, 0.14);
       background: var(--bg-elevated);
       color: var(--text-primary);
-      font-family: inherit;
       font-size: 14px;
       outline: none;
     }
@@ -780,8 +802,7 @@
 
     .discover-meta {
       font-size: 12px;
-      color: var(--accent-cream);
-      opacity: 0.85;
+      color: var(--text-eyebrow);
       margin-bottom: 6px;
     }
 
@@ -801,7 +822,7 @@
       border-radius: var(--radius-sm);
       border: none;
       background: var(--accent-cream);
-      color: var(--accent-black);
+      color: var(--bg-elevated);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -812,7 +833,7 @@
 
     .add-vault-btn.in-library {
       background: rgba(248, 241, 231, 0.08);
-      border: 1px solid var(--glass-border);
+      border: 1px solid rgba(248, 241, 231, 0.14);
       color: var(--text-muted);
     }
 
@@ -827,8 +848,8 @@
       flex: 1;
       min-height: 38px;
       border-radius: 9px;
-      border: 1px solid var(--glass-border);
-      background: var(--accent-black);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
       color: var(--accent-cream);
       font-size: 12px;
       font-weight: 600;
@@ -839,7 +860,7 @@
       width: 38px;
       height: 38px;
       border-radius: 9px;
-      border: 1px solid var(--glass-border);
+      border: 1px solid rgba(248, 241, 231, 0.14);
       background: var(--bg-elevated);
       color: var(--text-muted);
       cursor: pointer;
@@ -882,7 +903,7 @@
 
     .genre-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, #8A1B28, var(--accent-cream));
+      background: linear-gradient(90deg, var(--accent-signal), var(--accent-cream));
       border-radius: 99px;
     }
 
@@ -984,7 +1005,7 @@
       position: relative;
       height: 340px;
       width: 100%;
-      background: var(--accent-black);
+      background: var(--bg-elevated);
       overflow: hidden;
     }
 
@@ -1001,9 +1022,9 @@
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba(11, 11, 11, 0.42) 0%,
-        rgba(91, 15, 24, 0.14) 42%,
-        #5B0F18 100%
+        rgba(9, 8, 10, 0.42) 0%,
+        rgba(9, 8, 10, 0.14) 42%,
+        #09080A 100%
       );
     }
 
@@ -1015,8 +1036,8 @@
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid var(--glass-border);
-      background: rgba(11, 11, 11, 0.78);
+      border: 1px solid rgba(248, 241, 231, 0.16);
+      background: rgba(8, 7, 8, 0.78);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       color: var(--text-primary);
@@ -1043,45 +1064,45 @@
     .meta-tag {
       padding: 4px 10px;
       border-radius: 8px;
-      background: rgba(11, 11, 11, 0.86);
-      border: 1px solid var(--glass-border);
+      background: rgba(8, 7, 8, 0.88);
+      border: 1px solid rgba(248, 241, 231, 0.14);
       font-size: 12px;
       font-weight: 500;
       color: var(--text-primary);
     }
 
     .meta-tag.imdb {
-      background: var(--accent-black);
-      border-color: rgba(248, 241, 231, 0.34);
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
       color: var(--accent-cream);
       font-weight: 600;
     }
 
     .detail-headline {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 38px;
-      font-weight: 400;
-      line-height: 1.05;
+      font-family: var(--font-word);
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.08;
       margin: 0 0 8px;
       color: var(--text-primary);
     }
 
     .detail-genre-line {
       font-size: 13px;
-      color: rgba(248, 241, 231, 0.82);
+      color: var(--text-eyebrow);
       margin-bottom: 14px;
     }
 
     .detail-plot {
       font-size: 14px;
       line-height: 1.6;
-      color: rgba(248, 241, 231, 0.78);
+      color: var(--text-eyebrow);
       margin: 0 0 22px;
     }
 
     .editor-card {
       background: var(--bg-elevated);
-      border: 1px solid var(--glass-border);
+      border: 1px solid rgba(248, 241, 231, 0.12);
       border-radius: var(--radius-md);
       padding: 16px;
       margin-bottom: 14px;
@@ -1092,7 +1113,7 @@
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: rgba(248, 241, 231, 0.72);
+      color: var(--text-eyebrow);
       margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
@@ -1110,7 +1131,7 @@
       min-height: 44px;
       padding: 0 14px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--glass-border);
+      border: 1px solid rgba(248, 241, 231, 0.12);
       background: var(--bg-surface);
       color: var(--text-muted);
       font-size: 13px;
@@ -1121,7 +1142,7 @@
 
     .status-choice.active {
       background: var(--accent-cream);
-      color: var(--accent-black);
+      color: var(--bg-elevated);
       border-color: var(--accent-cream);
       font-weight: 600;
     }
@@ -1136,7 +1157,7 @@
 
     .stepper-unit {
       background: var(--bg-surface);
-      border: 1px solid var(--glass-border);
+      border: 1px solid rgba(248, 241, 231, 0.12);
       border-radius: var(--radius-sm);
       padding: 8px;
       display: flex;
@@ -1148,7 +1169,7 @@
       width: 44px;
       height: 44px;
       border-radius: 9px;
-      border: 1px solid var(--glass-border);
+      border: 1px solid rgba(248, 241, 231, 0.12);
       background: var(--bg-elevated);
       color: var(--text-primary);
       font-size: 19px;
@@ -1160,7 +1181,7 @@
 
     .step-btn:active {
       background: var(--accent-cream);
-      color: var(--accent-black);
+      color: var(--bg-elevated);
     }
 
     .step-readout {
@@ -1169,7 +1190,7 @@
 
     .step-readout strong {
       display: block;
-      font-size: 18px;
+      font-size: 16px;
       color: var(--text-primary);
     }
 
@@ -1212,16 +1233,15 @@
       height: 26px;
       border-radius: 50%;
       background: var(--accent-cream);
-      border: 3px solid var(--accent-black);
+      border: 3px solid var(--bg-elevated);
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
       cursor: pointer;
     }
 
     .score-display {
-      font-family: "Instrument Serif", Georgia, serif;
-      font-size: 30px;
+      font-size: 20px;
       color: var(--accent-cream);
-      min-width: 48px;
+      min-width: 64px;
       text-align: right;
     }
 
@@ -1229,11 +1249,10 @@
     .review-textarea {
       width: 100%;
       background: var(--bg-surface);
-      border: 1px solid var(--glass-border);
+      border: 1px solid rgba(248, 241, 231, 0.12);
       border-radius: var(--radius-sm);
       padding: 12px;
       color: var(--text-primary);
-      font-family: inherit;
       font-size: 16px;
       line-height: 1.5;
       outline: none;
@@ -1289,7 +1308,7 @@
       border: none;
       border-radius: var(--radius-md);
       background: var(--accent-cream);
-      color: var(--accent-black);
+      color: var(--bg-elevated);
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
@@ -1300,7 +1319,7 @@
       height: 48px;
       border-radius: var(--radius-md);
       border: 1px solid rgba(226, 139, 146, 0.35);
-      background: rgba(91, 15, 24, 0.32);
+      background: rgba(255, 55, 30, 0.14);
       color: #E28B92;
       display: flex;
       align-items: center;
@@ -1324,7 +1343,7 @@
       width: 26px;
       height: 26px;
       border: 2px solid rgba(248, 241, 231, 0.2);
-      border-top-color: var(--accent-cream);
+      border-top-color: var(--accent-signal);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
@@ -1338,7 +1357,7 @@
       padding: 32px 20px;
       text-align: center;
       background: var(--glass-surface);
-      border: 1px dashed var(--glass-border);
+      border: 1px dashed rgba(248, 241, 231, 0.16);
       border-radius: var(--radius-md);
       color: var(--text-muted);
       font-size: 14px;
@@ -1354,12 +1373,12 @@
       z-index: 200;
       padding: 10px 18px;
       border-radius: var(--radius-pill);
-      background: var(--accent-black);
-      border: 1px solid rgba(248, 241, 231, 0.32);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
       color: var(--text-primary);
       font-size: 13px;
       font-weight: 500;
-      box-shadow: 0 12px 30px rgba(11, 11, 11, 0.65);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
       transition: transform 0.28s var(--ease-ios);
       white-space: nowrap;
     }
@@ -1412,14 +1431,14 @@
         <section class="bento-stats" aria-label="Vault Statistics">
           <div class="bento-card featured">
             <span class="bento-eyebrow">Total Tracked</span>
-            <div class="bento-hero-num" id="statTotal">0</div>
+            <div class="bento-hero-num num" id="statTotal">0</div>
             <div class="bento-sub-split">
               <div class="mini-stat">
-                <strong id="statAvgPersonal">—</strong>
+                <strong class="num" id="statAvgPersonal">—</strong>
                 <span>My Avg</span>
               </div>
               <div class="mini-stat">
-                <strong id="statAvgImdb">—</strong>
+                <strong class="num" id="statAvgImdb">—</strong>
                 <span>IMDb Avg</span>
               </div>
             </div>
@@ -1428,7 +1447,7 @@
           <div class="bento-card">
             <span class="bento-eyebrow">Watching</span>
             <div class="bento-compact-row">
-              <span class="bento-num" id="statWatching">0</span>
+              <span class="bento-num num" id="statWatching">0</span>
               <span class="section-caption">Active</span>
             </div>
           </div>
@@ -1436,7 +1455,7 @@
           <div class="bento-card">
             <span class="bento-eyebrow">Completed</span>
             <div class="bento-compact-row">
-              <span class="bento-num" id="statCompleted">0</span>
+              <span class="bento-num num" id="statCompleted">0</span>
               <span class="section-caption">Finished</span>
             </div>
           </div>
@@ -1445,15 +1464,15 @@
         <!-- Watchlist Count Strip -->
         <section class="metrics-strip">
           <div class="metric-pill-card" onclick="navigateTo('watchlist')" style="cursor:pointer;">
-            <strong id="statWatchlist">0</strong>
+            <strong class="num" id="statWatchlist">0</strong>
             <span>Watchlist</span>
           </div>
           <div class="metric-pill-card">
-            <strong id="statMoviesCount">0</strong>
+            <strong class="num" id="statMoviesCount">0</strong>
             <span>Films</span>
           </div>
           <div class="metric-pill-card">
-            <strong id="statShowsCount">0</strong>
+            <strong class="num" id="statShowsCount">0</strong>
             <span>Series</span>
           </div>
         </section>
@@ -1572,29 +1591,29 @@
         <h2 class="section-heading" style="margin-bottom:14px;">Viewing Breakdown</h2>
         <div class="metrics-strip" style="padding:0 0 10px;">
           <div class="metric-pill-card">
-            <strong id="profMoviesWatched">0</strong>
+            <strong class="num" id="profMoviesWatched">0</strong>
             <span>Movies Watched</span>
           </div>
           <div class="metric-pill-card">
-            <strong id="profShowsTracked">0</strong>
+            <strong class="num" id="profShowsTracked">0</strong>
             <span>Shows Tracked</span>
           </div>
           <div class="metric-pill-card">
-            <strong id="profCompleted">0</strong>
+            <strong class="num" id="profCompleted">0</strong>
             <span>Completed</span>
           </div>
         </div>
         <div class="metrics-strip" style="padding:0;">
           <div class="metric-pill-card">
-            <strong id="profWatching">0</strong>
+            <strong class="num" id="profWatching">0</strong>
             <span>Watching</span>
           </div>
           <div class="metric-pill-card">
-            <strong id="profDropped">0</strong>
+            <strong class="num" id="profDropped">0</strong>
             <span>Dropped</span>
           </div>
           <div class="metric-pill-card">
-            <strong id="profAvgPersonal">—</strong>
+            <strong class="num" id="profAvgPersonal">—</strong>
             <span>My Avg</span>
           </div>
         </div>
@@ -1712,7 +1731,7 @@
             <div class="stepper-unit">
               <button type="button" class="step-btn" onclick="adjustTvProgress('season', -1)" aria-label="Decrease season">−</button>
               <div class="step-readout">
-                <strong id="editorSeasonVal">1</strong>
+                <strong class="num" id="editorSeasonVal">1</strong>
                 <span>Season</span>
               </div>
               <button type="button" class="step-btn" onclick="adjustTvProgress('season', 1)" aria-label="Increase season">+</button>
@@ -1721,7 +1740,7 @@
             <div class="stepper-unit">
               <button type="button" class="step-btn" onclick="adjustTvProgress('episode', -1)" aria-label="Decrease episode">−</button>
               <div class="step-readout">
-                <strong id="editorEpisodeVal">1</strong>
+                <strong class="num" id="editorEpisodeVal">1</strong>
                 <span>Episode</span>
               </div>
               <button type="button" class="step-btn" onclick="adjustTvProgress('episode', 1)" aria-label="Increase episode">+</button>
@@ -1734,11 +1753,11 @@
         <div class="editor-card">
           <div class="editor-label">
             <span>Personal Rating</span>
-            <span style="color:var(--text-muted); font-weight:400;">0.0 – 10.0</span>
+            <span style="color:var(--text-muted); font-weight:400;"><span class="num-inline">0.0</span> – <span class="num-inline">10.0</span></span>
           </div>
           <div class="slider-wrap">
             <input id="editorRatingSlider" type="range" min="0" max="10" step="0.5" value="0" oninput="onRatingSlide(this.value)" />
-            <div class="score-display" id="editorRatingReadout">0.0</div>
+            <div class="score-display num" id="editorRatingReadout">0.0</div>
           </div>
         </div>
 
@@ -2094,7 +2113,7 @@
 
       // Continue Watching Rail
       const cwRail = document.getElementById('continueWatchingRail');
-      document.getElementById('cwCountLabel').textContent = `${watching.length} active`;
+      document.getElementById('cwCountLabel').innerHTML = withNumFont(`${watching.length} active`);
 
       if (watching.length === 0) {
         cwRail.innerHTML = `<div class="empty-panel" style="margin:0; width:100%;">No titles currently marked as Watching.</div>`;
@@ -2110,7 +2129,11 @@
 
           const posterHtml = hasValidPoster(item.poster)
             ? `<img class="cw-poster" src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.title)}" onclick="openDetailSheet('${item.imdbID}')" />`
-            : `<div class="cw-poster" style="display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:24px;color:var(--accent-cream);" onclick="openDetailSheet('${item.imdbID}')">${escapeHtml((item.title || 'B')[0])}</div>`;
+            : `<div class="cw-poster" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;color:var(--accent-cream);" onclick="openDetailSheet('${item.imdbID}')">${escapeHtml((item.title || 'B')[0])}</div>`;
+
+          const epText = seriesFlag
+            ? withNumFont(`Season ${sNum} · Episode ${eNum}`)
+            : `Film · ${withNumFont(item.year || '')}`;
 
           return `
             <article class="cw-card">
@@ -2118,13 +2141,13 @@
               <div class="cw-content">
                 <div>
                   <h3 class="cw-title" onclick="openDetailSheet('${item.imdbID}')">${escapeHtml(item.title)}</h3>
-                  <div class="cw-ep-label">${seriesFlag ? `Season ${sNum} · Episode ${eNum}` : `Film · ${escapeHtml(item.year || '')}`}</div>
+                  <div class="cw-ep-label">${epText}</div>
                   <div class="cw-progress-bar">
                     <div class="cw-progress-fill" style="width:${pct}%"></div>
                   </div>
                 </div>
                 ${seriesFlag
-                  ? `<button type="button" class="cw-quick-btn" onclick="quickIncrementEpisode('${item.imdbID}', event)">+1 Ep (E${eNum + 1})</button>`
+                  ? `<button type="button" class="cw-quick-btn" onclick="quickIncrementEpisode('${item.imdbID}', event)">${withNumFont(`+1 Ep (E${eNum + 1})`)}</button>`
                   : `<button type="button" class="cw-quick-btn" onclick="openDetailSheet('${item.imdbID}')">Update Status</button>`
                 }
               </div>
@@ -2179,7 +2202,7 @@
               <div class="highlight-tag">${h.tag}</div>
               <div class="highlight-name">${escapeHtml(h.item.title)}</div>
             </div>
-            <div class="highlight-score">${escapeHtml(String(h.score))}</div>
+            <div class="highlight-score">${withNumFont(String(h.score))}</div>
           </div>
         `).join('');
       }
@@ -2196,17 +2219,16 @@
         const alreadySaved = libraryData.some(lib => lib.imdbID === item.imdbID);
         const posterEl = hasValidPoster(item.poster)
           ? `<img class="discover-poster" src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
-          : `<div class="discover-poster" style="display:flex;align-items:center;justify-content:center;font-family:'Instrument Serif',serif;font-size:26px;color:var(--accent-cream);">${escapeHtml((item.title || '?')[0])}</div>`;
+          : `<div class="discover-poster" style="display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;color:var(--accent-cream);">${escapeHtml((item.title || '?')[0])}</div>`;
+
+        const metaStr = `${item.year || '—'} · ${item.type === 'series' ? 'TV Series' : 'Movie'}${item.rating && item.rating !== 'N/A' ? ` · ★ ${item.rating}` : ''}`;
 
         return `
           <article class="discover-card">
             ${posterEl}
             <div class="discover-info">
               <h3 class="discover-title">${escapeHtml(item.title)}</h3>
-              <div class="discover-meta">
-                ${escapeHtml(item.year || '—')} · ${item.type === 'series' ? 'TV Series' : 'Movie'}
-                ${item.rating && item.rating !== 'N/A' ? ` · ★ ${escapeHtml(String(item.rating))}` : ''}
-              </div>
+              <div class="discover-meta">${withNumFont(metaStr)}</div>
               <div class="discover-genre">${escapeHtml(item.genre || item.plot || 'OMDb Catalog')}</div>
               <button
                 type="button"
@@ -2249,7 +2271,8 @@
         return new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0);
       });
 
-      document.getElementById('libraryCountLabel').textContent = `${filtered.length} ${filtered.length === 1 ? 'title' : 'titles'}`;
+      document.getElementById('libraryCountLabel').innerHTML =
+        withNumFont(`${filtered.length} ${filtered.length === 1 ? 'title' : 'titles'}`);
       const grid = document.getElementById('libraryGrid');
 
       if (filtered.length === 0) {
@@ -2277,7 +2300,7 @@
         list.sort((a, b) => new Date(b.dateAdded || 0) - new Date(a.dateAdded || 0));
       }
 
-      document.getElementById('watchlistCountLabel').textContent = `${list.length} queued`;
+      document.getElementById('watchlistCountLabel').innerHTML = withNumFont(`${list.length} queued`);
       const grid = document.getElementById('watchlistGrid');
 
       if (list.length === 0) {
@@ -2338,7 +2361,7 @@
             <div class="genre-bar-row">
               <div class="genre-bar-label">
                 <span>${escapeHtml(name)}</span>
-                <span style="color:var(--text-muted);">${count}</span>
+                <span class="num" style="color:var(--text-muted); font-size:11px;">${count}</span>
               </div>
               <div class="genre-bar-track">
                 <div class="genre-bar-fill" style="width:${pct}%"></div>
@@ -2361,31 +2384,33 @@
           <div class="highlight-row" onclick="openDetailSheet('${item.imdbID}')">
             <div>
               <div class="highlight-name">${escapeHtml(item.title)}</div>
-              <div class="section-caption">${escapeHtml(item.year || '')} · ${isSeries(item) ? 'Series' : 'Film'}</div>
+              <div class="section-caption">${withNumFont(item.year || '')} · ${isSeries(item) ? 'Series' : 'Film'}</div>
             </div>
-            <div class="highlight-score">${parseFloat(item.personalRating).toFixed(1)}</div>
+            <div class="highlight-score num">${parseFloat(item.personalRating).toFixed(1)}</div>
           </div>
         `).join('');
       }
     }
 
     function buildPosterCardHtml(item) {
-      const imdbVal = item.rating && item.rating !== 'N/A' ? `★ ${escapeHtml(String(item.rating))}` : '★ —';
+      const imdbVal = item.rating && item.rating !== 'N/A' ? `★ ${withNumFont(String(item.rating))}` : '★ —';
       const pVal = parseFloat(item.personalRating);
-      const personalBadge = pVal > 0 ? `<span class="badge-personal">${pVal.toFixed(1)}</span>` : '';
+      const personalBadge = pVal > 0 ? `<span class="badge-personal num">${pVal.toFixed(1)}</span>` : '';
 
       const mediaHtml = hasValidPoster(item.poster)
         ? `<img src="${escapeHtml(item.poster)}" alt="${escapeHtml(item.title)}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
            <div class="poster-fallback" style="display:none;">
              <span>${isSeries(item) ? 'Series' : 'Film'}</span>
              <strong>${escapeHtml(item.title)}</strong>
-             <span>${escapeHtml(item.year || '')}</span>
+             <span>${withNumFont(item.year || '')}</span>
            </div>`
         : `<div class="poster-fallback">
              <span>${isSeries(item) ? 'Series' : 'Film'}</span>
              <strong>${escapeHtml(item.title)}</strong>
-             <span>${escapeHtml(item.year || '')}</span>
+             <span>${withNumFont(item.year || '')}</span>
            </div>`;
+
+      const progStr = isSeries(item) ? withNumFont(`S${item.season || 1}·E${item.episode || 1}`) : 'Film';
 
       return `
         <article class="poster-item" onclick="openDetailSheet('${item.imdbID}')">
@@ -2398,8 +2423,8 @@
           </div>
           <h3 class="poster-title">${escapeHtml(item.title)}</h3>
           <div class="poster-meta">
-            <span>${escapeHtml(item.year || '—')}</span>
-            <span>${isSeries(item) ? `S${item.season || 1}·E${item.episode || 1}` : 'Film'}</span>
+            <span>${withNumFont(item.year || '—')}</span>
+            <span>${progStr}</span>
           </div>
         </article>
       `;
@@ -2422,11 +2447,13 @@
         backdropImg.style.display = 'none';
       }
 
-      document.getElementById('detailRatingTag').textContent =
-        activeEditItem.rating && activeEditItem.rating !== 'N/A' ? `★ IMDb ${activeEditItem.rating}` : '★ IMDb N/A';
-      document.getElementById('detailYearTag').textContent = activeEditItem.year || '—';
+      document.getElementById('detailRatingTag').innerHTML =
+        activeEditItem.rating && activeEditItem.rating !== 'N/A'
+          ? `★ IMDb ${withNumFont(String(activeEditItem.rating))}`
+          : '★ IMDb N/A';
+      document.getElementById('detailYearTag').innerHTML = withNumFont(activeEditItem.year || '—');
       document.getElementById('detailTypeTag').textContent = isSeries(activeEditItem) ? 'TV Series' : 'Movie';
-      document.getElementById('detailImdbIdTag').textContent = activeEditItem.imdbID;
+      document.getElementById('detailImdbIdTag').innerHTML = withNumFont(activeEditItem.imdbID);
       document.getElementById('detailTitle').textContent = activeEditItem.title;
       document.getElementById('detailGenre').textContent = activeEditItem.genre || '';
       document.getElementById('detailPlot').textContent = activeEditItem.plot || 'No plot synopsis recorded.';
@@ -2440,9 +2467,9 @@
         activeEditItem.episode = Number(activeEditItem.episode) || 1;
         document.getElementById('editorSeasonVal').textContent = activeEditItem.season;
         document.getElementById('editorEpisodeVal').textContent = activeEditItem.episode;
-        document.getElementById('detailTotalSeasonsText').textContent =
+        document.getElementById('detailTotalSeasonsText').innerHTML =
           activeEditItem.totalSeasons && activeEditItem.totalSeasons !== 'N/A'
-            ? `${activeEditItem.totalSeasons} Seasons Total`
+            ? withNumFont(`${activeEditItem.totalSeasons} Seasons Total`)
             : '';
       } else {
         tvCard.style.display = 'none';
@@ -2531,10 +2558,14 @@
 
     function showToast(msg) {
       const el = document.getElementById('toast');
-      el.textContent = msg;
+      el.innerHTML = withNumFont(String(msg));
       el.classList.add('show');
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function withNumFont(str) {
+      return escapeHtml(str).replace(/\d+(?:\.\d+)?/g, '<span class="num-inline">$&</span>');
     }
 
     function escapeHtml(str) {
