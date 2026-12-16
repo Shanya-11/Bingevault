@@ -13,10 +13,10 @@
   <!-- Data-URI Apple Touch Icon -->
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%2309080A'/%3E%3Crect x='14' y='14' width='152' height='152' rx='30' fill='%23FF371E' fill-opacity='0.14' stroke='%23FF371E' stroke-opacity='0.65' stroke-width='2.5'/%3E%3Ctext x='90' y='114' text-anchor='middle' font-family='Georgia,serif' font-size='84' fill='%23F8F1E7'%3EB%3C/text%3E%3C/svg%3E" />
 
-  <!-- Updated Figma Typography: Matangi (Words) & Sixtyfour Convergence (Numbers) -->
+  <!-- Typography: Matangi (Words) & Space Grotesk (Tabular Numbers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Matangi:wght@300..900&family=Sixtyfour+Convergence&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Matangi:wght@300..900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -43,7 +43,7 @@
 
       /* Typography */
       --font-word: "Matangi", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-num: "Sixtyfour Convergence", monospace;
+      --font-num: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
 
       /* iPhone 15 Safe Area & Layout Constants */
       --safe-top: env(safe-area-inset-top, 47px);
@@ -89,18 +89,19 @@
       font-family: var(--font-word);
     }
 
-    /* Sixtyfour Convergence for All Numbers */
+    /* Tabular Numbers */
     .num {
       font-family: var(--font-num);
-      font-variation-settings: "BLED" 0, "SCAN" 0, "XELA" 0, "YELA" 0;
+      font-weight: 700;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
     }
 
     .num-inline {
       font-family: var(--font-num);
-      font-variation-settings: "BLED" 0, "SCAN" 0, "XELA" 0, "YELA" 0;
-      font-size: 0.82em;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.92em;
       vertical-align: baseline;
     }
 
@@ -290,8 +291,8 @@
     }
 
     .bento-hero-num {
-      font-size: clamp(34px, 9.5vw, 42px);
-      line-height: 1.05;
+      font-size: clamp(38px, 10.5vw, 48px);
+      line-height: 1;
       color: var(--accent-cream);
       margin: 12px 0 8px;
     }
@@ -306,8 +307,8 @@
 
     .mini-stat strong {
       display: block;
-      font-size: 14px;
-      font-weight: 400;
+      font-size: 16px;
+      font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 2px;
     }
@@ -326,8 +327,8 @@
     }
 
     .bento-num {
-      font-size: 20px;
-      line-height: 1.2;
+      font-size: 24px;
+      line-height: 1.1;
       color: var(--text-primary);
     }
 
@@ -348,10 +349,10 @@
 
     .metric-pill-card strong {
       display: block;
-      font-size: 20px;
-      font-weight: 400;
+      font-size: 22px;
+      font-weight: 700;
       color: var(--accent-cream);
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
     .metric-pill-card span {
@@ -566,8 +567,8 @@
       border-radius: 8px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-strong);
-      font-size: 10px;
-      font-weight: 400;
+      font-size: 11px;
+      font-weight: 700;
       color: var(--accent-cream);
     }
 
@@ -658,6 +659,7 @@
 
     .highlight-score {
       font-size: 16px;
+      font-weight: 700;
       color: var(--accent-cream);
       flex-shrink: 0;
     }
@@ -1190,7 +1192,7 @@
 
     .step-readout strong {
       display: block;
-      font-size: 16px;
+      font-size: 18px;
       color: var(--text-primary);
     }
 
@@ -1239,7 +1241,8 @@
     }
 
     .score-display {
-      font-size: 20px;
+      font-size: 24px;
+      font-weight: 700;
       color: var(--accent-cream);
       min-width: 64px;
       text-align: right;
@@ -2361,7 +2364,7 @@
             <div class="genre-bar-row">
               <div class="genre-bar-label">
                 <span>${escapeHtml(name)}</span>
-                <span class="num" style="color:var(--text-muted); font-size:11px;">${count}</span>
+                <span class="num" style="color:var(--text-muted); font-size:12px;">${count}</span>
               </div>
               <div class="genre-bar-track">
                 <div class="genre-bar-fill" style="width:${pct}%"></div>
